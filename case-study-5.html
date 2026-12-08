@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hole People: Monetization Case | Ezgi Ekinci</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='2' y='24' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%231A0A2E'>EE</text><text x='22' y='24' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23FF4D8D'>.</text></svg>">
+  <meta name="description" content="Rollic monetization specialist case: an outside-in read of Hole People's economy and ads, a new chain offer and rewarded video event, a feature borrowed from Yarn Loop, and how I'd diagnose a 10% ARPDAU drop.">
+  <meta property="og:title" content="Case Study — Hole People: Monetization Case | Ezgi Ekinci">
+  <meta property="og:description" content="A chain offer, a random-reward rewarded video event, a Bonanza-style event and an ARPDAU diagnosis plan for Hole People.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F0E6FF',
+            navy: '#1A0A2E',
+            'navy-light': '#2D1B4E',
+            slate: '#7C6F9B',
+            coral: '#FF4D8D',
+            'coral-dark': '#CC3D71',
+            lavender: '#D4B8FF',
+            sage: '#4DC9F6',
+            gold: '#FFD23F',
+            border: '#D4B8FF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .logo-collapse { display: inline-block; max-width: 200px; opacity: 1; overflow: hidden; vertical-align: bottom; transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
+    .logo-collapsed .logo-collapse { max-width: 0; opacity: 0; }
+    .nav-link { color: #7C6F9B; transition: color 0.5s; }
+    .nav-link:hover { color: #1A0A2E; }
+    .nav-link-active { color: #1A0A2E; }
+    .nav-logo-text { color: #1A0A2E; transition: color 0.5s; }
+    .nav-dot { transition: color 0.5s; }
+    .menu-bar { transition: background-color 0.5s; }
+    .nav-dark .nav-link { color: rgba(255,255,255,0.7); }
+    .nav-dark .nav-link:hover { color: #fff; }
+    .nav-dark .nav-link-active { color: #fff; }
+    .nav-dark .nav-logo-text { color: #fff; }
+    .nav-dark .nav-dot { color: #FF4D8D; }
+    .nav-dark .menu-bar { background-color: #fff; }
+    .accent-line { width: 48px; height: 3px; background: linear-gradient(90deg, #FF4D8D, #FFD23F); border-radius: 2px; }
+    .game-tile {
+      background: white;
+      border: 3px solid #D4B8FF;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 0 rgba(212,184,255,0.4);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .game-tile:hover { transform: translateY(-4px); box-shadow: 0 8px 0 rgba(212,184,255,0.4), 0 0 24px rgba(255,77,141,0.12); }
+    .game-tile.pink { background: #FF4D8D; color: white; border-color: #CC3D71; box-shadow: 0 6px 0 rgba(204,61,113,0.5); }
+    .prose-table { width: 100%; border-collapse: collapse; }
+    .prose-table th, .prose-table td { padding: 0.625rem 0.875rem; text-align: left; border-bottom: 1px solid #D4B8FF; font-size: 0.8125rem; vertical-align: top; }
+    .prose-table th { font-weight: 600; background: #F0E6FF; color: #1A0A2E; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .prose-table tr:hover td { background: #F0E6FF; }
+    .insight-card { border-left: 3px solid #FF4D8D; }
+    .stat-number { font-variant-numeric: tabular-nums; }
+    .shot img { border-radius: 0.75rem; width: 100%; max-height: 420px; object-fit: cover; object-position: top; background: #1A0A2E; }
+    .shot figcaption { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.45; color: #7C6F9B; margin-top: 0.625rem; }
+    .step { min-width: 0; }
+    .tree-line { width: 2px; background: #D4B8FF; margin: 0 auto; }
+
+    /* Contents rail + strip */
+    .toc-target { scroll-margin-top: 128px; }
+    .case-layout { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+    .toc-rail { display: none; }
+    .toc-strip { position: sticky; top: 73px; z-index: 40; background: rgba(240,230,255,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #D4B8FF; }
+    .toc-strip-inner { max-width: 64rem; margin: 0 auto; padding: 10px 1.5rem; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .toc-strip-inner::-webkit-scrollbar { display: none; }
+    .toc-chip { flex: none; font: 500 12px/1 'JetBrains Mono', monospace; color: #1A0A2E; background: #fff; border: 1px solid #D4B8FF; border-radius: 999px; padding: 8px 12px; transition: background .2s, color .2s; }
+    .toc-chip[aria-current] { background: #1A0A2E; color: #fff; border-color: #1A0A2E; }
+    @media (min-width: 1320px) {
+      .toc-target { scroll-margin-top: 96px; }
+      .toc-strip { display: none; }
+      .case-layout { max-width: 1300px; display: grid; grid-template-columns: 216px minmax(0, 976px); gap: 48px; justify-content: center; }
+      .toc-rail { display: block; }
+      .toc-rail nav { position: sticky; top: 100px; }
+    }
+    .toc-title { font: 500 11px/1.6 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #1A0A2E; margin-bottom: 14px; }
+    .toc-group { padding: 14px 0 10px; border-top: 1px solid #D4B8FF; }
+    .toc-group-first { border-top: 0; padding-top: 0; }
+    .toc-group-title { font: 500 10.5px/1.6 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #7C6F9B; margin-bottom: 6px; }
+    .toc-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 2px 0; border-radius: 10px; font-size: 14px; color: #1A0A2E; transition: background .2s, transform .2s, color .2s; }
+    .toc-link:hover { background: rgba(212,184,255,0.3); transform: translateX(3px); }
+    .toc-code { display: inline-grid; place-items: center; min-width: 36px; padding: 3px 6px; border-radius: 6px; background: rgba(255,77,141,0.1); color: #FF4D8D; font: 600 11px/1.4 'JetBrains Mono', monospace; }
+    .toc-link[aria-current] { background: #1A0A2E; color: #fff; font-weight: 600; box-shadow: inset 4px 0 #FF4D8D; }
+    .toc-link[aria-current]::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FF4D8D; margin-left: auto; }
+    .toc-link[aria-current] .toc-code { background: #FF4D8D; color: #fff; }
+
+    /* Animated chart bars */
+    .bar-set .bar-value { transition: opacity .4s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar-fill { transform-origin: left; transform: scaleX(0); transition: transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+      .bar-set:not(.bars-in) .bar-value { opacity: 0; }
+      .bar-set.bars-in .bar-fill { transform: scaleX(1); }
+      .bar-set.bars-in .bar-value { transition-delay: calc(var(--d, 0ms) + 600ms); }
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-dark">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="index.html" id="nav-logo" class="text-lg font-extrabold tracking-tight whitespace-nowrap nav-logo-text transition-colors duration-500">E<span class="logo-collapse">zgi</span>E<span class="logo-collapse">kinci</span><span class="nav-dot text-coral transition-colors duration-500">.</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html#about" class="text-sm nav-link transition-colors duration-500">About</a>
+        <a href="index.html#work" class="text-sm nav-link-active font-semibold transition-colors duration-500">Work</a>
+        <a href="index.html#contact" class="text-sm nav-link transition-colors duration-500">Contact</a>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar3"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 nav-blur border-t border-border">
+      <div class="px-6 py-6 flex flex-col gap-5">
+        <a href="index.html#about" class="text-sm text-slate hover:text-navy transition-colors">About</a>
+        <a href="index.html#work" class="text-sm text-navy font-semibold">Work</a>
+        <a href="index.html#contact" class="text-sm text-slate hover:text-navy transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 md:pt-40 md:pb-28 bg-navy text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-coral/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-6 relative">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors mb-10 fade-up">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Home
+      </a>
+      <div class="flex items-center gap-3 mb-6 fade-up">
+        <div class="w-12 h-0.5 bg-gold rounded"></div>
+        <span class="text-sm font-mono text-gold font-medium">Rollic &middot; Monetization Specialist Case</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-[1.1] tracking-tight fade-up">
+        Hole People: Growing Revenue in a Hybrid-Casual Game
+      </h1>
+      <p class="mt-6 text-white/70 leading-relaxed max-w-2xl fade-up text-base md:text-lg">
+        I played 200 levels of Hole People and 150 of a top-grossing competitor. For the first 100 levels I logged everything; after that, every event and offer. From that I designed a new chain offer and a rewarded video event, adapted a competitor&rsquo;s event, set up how to test them, and wrote the plan I&rsquo;d follow if ARPDAU fell 10% with DAU flat.
+      </p>
+
+      <!-- Stats Bar -->
+      <div class="mt-10 flex flex-wrap gap-8 md:gap-14 fade-up">
+        <div>
+          <p class="text-3xl font-extrabold text-gold stat-number">200</p>
+          <p class="text-xs text-white/40 font-mono mt-1">Hole People Levels</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold text-white stat-number">150</p>
+          <p class="text-xs text-white/40 font-mono mt-1">Yarn Loop Levels</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contents strip (narrow screens) -->
+  <nav class="toc-strip" aria-label="Case contents">
+    <div class="toc-strip-inner"><a href="#method" class="toc-chip">Method &amp; scope</a><a href="#findings" class="toc-chip">Findings</a><a href="#q1a" class="toc-chip">Q1a</a><a href="#q1b" class="toc-chip">Q1b</a><a href="#q1c" class="toc-chip">Q1c</a><a href="#q2" class="toc-chip">Q2</a><a href="#q3" class="toc-chip">Q3</a></div>
+  </nav>
+
+  <!-- Content -->
+  <article class="py-20">
+    <div class="case-layout">
+      <aside class="toc-rail" aria-label="Case contents">
+        <nav>
+          <p class="toc-title">Hole People / Contents</p>
+          <div class="toc-group toc-group-first"><p class="toc-group-title">Research</p><a href="#method" class="toc-link"><span>Method &amp; scope</span></a><a href="#findings" class="toc-link"><span>Findings</span></a></div><div class="toc-group"><p class="toc-group-title">Question 1 &middot; Monetization</p><a href="#q1a" class="toc-link"><span class="toc-code">Q1a</span><span>Cosmic Ladder</span></a><a href="#q1b" class="toc-link"><span class="toc-code">Q1b</span><span>Rewarded video</span></a><a href="#q1c" class="toc-link"><span class="toc-code">Q1c</span><span>Measurement</span></a></div><div class="toc-group"><p class="toc-group-title">Question 2 &middot; Adaptation</p><a href="#q2" class="toc-link"><span class="toc-code">Q2</span><span>Fortune Bonanza</span></a></div><div class="toc-group"><p class="toc-group-title">Question 3 &middot; Diagnosis</p><a href="#q3" class="toc-link"><span class="toc-code">Q3</span><span>ARPDAU diagnosis</span></a></div>
+        </nav>
+      </aside>
+    <div class="case-main space-y-16">
+
+      <!-- Section 1: Method & scope -->
+      <section id="method" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">01</span>
+          <h2 class="text-2xl font-extrabold text-navy">Method and Scope</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          The brief had three questions: raise Hole People&rsquo;s total revenue (a new IAP offer, a new rewarded video, and how to measure both), borrow a feature from a top-grossing puzzle game outside Rollic, and diagnose a 10% ARPDAU drop over two weeks with DAU flat. Every gameplay observation on this page comes from the notes I kept while playing.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Phase 1 &middot; Levels 1&ndash;100</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Everything, level by level</h3>
+            <p class="text-xs text-slate leading-relaxed">For each level I noted the difficulty tag, obstacles, boosters, ads shown, offers and any event that unlocked. This is the base for the economy, difficulty and ad findings.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Phase 2 &middot; After Level 100</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Events and offers only</h3>
+            <p class="text-xs text-slate leading-relaxed">Past Level 100 I stopped logging every level and followed only the LiveOps events and offers that appeared, to see how the game keeps monetizing later on.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy text-lg mb-2">Hole People, L1&ndash;200</h3>
+            <p class="text-xs text-slate leading-relaxed">Played on two devices, which turned out to matter: the two devices got different ad schedules.</p>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy text-lg mb-2">Yarn Loop, L1&ndash;150</h3>
+            <p class="text-xs text-slate leading-relaxed">Yarn Loop: Knit Puzzle (Combo Games / Spyke Games), logged with the same two phases. It ranked 5th in AppMagic&rsquo;s December 2026 top-grossing chart for the &ldquo;Sort&rdquo; tag, above $500K revenue.</p>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy text-lg mb-2">Honest limits</h3>
+            <p class="text-xs text-slate leading-relaxed">One player, outside-in, no internal telemetry. Turkish App Store, so prices are in TRY (&#8378;). I bought nothing, so this is the game as a non-paying player sees it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Observations -->
+      <section id="findings" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">02</span>
+          <h2 class="text-2xl font-extrabold text-navy">What a Non-Payer Sees</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          You start with 150 coins and earn 40 per level (80 if you watch an ad). Lives follow the usual pattern: five lives, one back every 30 minutes, or 900 coins to refill. Failing a level offers a 900-coin continue, and declining it brings an &ldquo;Are you sure?&rdquo; screen warning that your Alien Delivery and Star Quest multipliers will be lost.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <p class="text-3xl font-extrabold text-coral stat-number mb-1">~23 levels</p>
+            <h3 class="font-bold text-navy mb-2">to earn one continue</h3>
+            <p class="text-xs text-slate leading-relaxed">900 coins at 40 per level. The smallest pack, 1,000 coins for &#8378;119.99, covers exactly one continue: the same 900/1,000 geometry I found in <a href="case-study-3.html" class="text-coral font-semibold underline decoration-coral/40 underline-offset-2 hover:text-navy">another puzzle game I analyzed</a>.</p>
+          </div>
+          <div class="game-tile p-6">
+            <p class="text-3xl font-extrabold text-navy stat-number mb-1">Level 29</p>
+            <h3 class="font-bold text-navy mb-2">first loss</h3>
+            <p class="text-xs text-slate leading-relaxed">Hard and Very Hard levels each come once every 10 levels: Hard on levels ending in 5, Very Hard on levels ending in 9. Up to Level 74 only three levels took more than one try; Level 80 took four. The two levels after each new obstacle are very easy.</p>
+          </div>
+          <div class="game-tile p-6">
+            <p class="text-3xl font-extrabold text-sage stat-number mb-1">2</p>
+            <h3 class="font-bold text-navy mb-2">rewarded videos</h3>
+            <p class="text-xs text-slate leading-relaxed">Double the level-end coins, or +1 life when you run out. Nothing else in the game pays you for watching an ad.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8 items-start">
+          <figure class="shot game-tile p-3">
+            <img src="assets/img/holepeople_fail_continue.jpg" alt="Out of Space fail screen offering a continue for 900 coins" loading="lazy">
+            <figcaption>Fail screen: continue for 900 coins, Portal Pass upsell below.</figcaption>
+          </figure>
+          <figure class="shot game-tile p-3">
+            <img src="assets/img/holepeople_are_you_sure.jpg" alt="Are you sure screen warning that multipliers will be lost" loading="lazy">
+            <figcaption>Decline it and you&rsquo;re warned you&rsquo;ll lose your event multipliers.</figcaption>
+          </figure>
+        <figure class="game-tile p-3 sm:col-span-2">
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <img src="assets/img/holepeople_level_complete_x2.jpg" alt="Level Completed screen with a rewarded video button to double coins from 40 to 80" class="rounded-xl w-full" loading="lazy">
+            <img src="assets/img/holepeople_refill_heart.jpg" alt="Refill Your Heart popup with a rewarded video for one life" class="rounded-xl w-full" loading="lazy">
+          </div>
+          <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">The game&rsquo;s only two rewarded videos: x2 coins at level end (left), and +1 life when you run out, or 900 coins (right).</figcaption>
+        </figure>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-3">The price list (TRY)</h3>
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm mb-6">
+          <table class="prose-table">
+            <thead><tr><th>Product</th><th>Contents</th><th class="text-right">Price</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">Coin packs</td><td>1,000 / 5,000 / 10,000 / 25,000 / 50,000 / 100,000 coins</td><td class="text-right whitespace-nowrap">&#8378;119.99 &ndash; &#8378;5,999.99</td></tr>
+              <tr><td class="font-semibold">Weekend Offer <span class="text-slate font-normal">(limited time)</span></td><td>2,000 coins + Extra Slot, Rainbow Hole, UFO + 1 h unlimited lives (&ldquo;85% off&rdquo;, anchored at &#8378;399.99)</td><td class="text-right">&#8378;59.99</td></tr>
+              <tr><td class="font-semibold">Fail Special Offer</td><td>2,400 coins + Extra Slot + Rainbow Hole + UFO</td><td class="text-right">&#8378;299.99</td></tr>
+              <tr><td class="font-semibold">Small / Medium / Large Bundle</td><td>6,000 / 10,000 / 16,000 coins + 0 / 5 / 10 boosters + 1 / 3 / 6 h unlimited lives</td><td class="text-right whitespace-nowrap">&#8378;599.99 / &#8378;1,299.99 / &#8378;1,999.99</td></tr>
+              <tr><td class="font-semibold">Portal Pass <span class="text-slate font-normal">(limited time)</span></td><td>Premium pass advanced by batteries; each tier needs more batteries than the one before. The premium track raises max lives from 5 to 8, gives unique rewards and offers 5,000 coins</td><td class="text-right">&#8378;599.99</td></tr>
+              <tr><td class="font-semibold">No Ads / No Ads Bundle</td><td>Removes forced ads / plus 2,000 coins and 2 boosters</td><td class="text-right whitespace-nowrap">&#8378;499.99 / &#8378;799.99</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">Ads: one game, two schedules</h3>
+            <p class="text-sm text-slate leading-relaxed mb-3">On device 1 the first forced interstitial came at Level 90, then after almost every level. On device 2 they started after Level 15. That looks like an A/B test or segmentation.</p>
+            <p class="text-sm text-slate leading-relaxed">Level 90 feels late for a first ad: Yarn Loop shows its first interstitial at Level 20. The No Ads offer also lands at different times. On device 1 it came right after that first ad, which is the right order. Elsewhere it sat on the home screen from Level 14, before the player had seen a single ad and had no reason to want it gone.</p>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">LiveOps and home screen</h3>
+            <p class="text-sm text-slate leading-relaxed mb-3">Events arrive one at a time: Star Quest (L30), Christmas Collection and Daily Packs (L39), Portal Pass (L49), Alien Delivery (L70), Meteor Hunt (L79), Mission Lab (L89), Rainbow Orb (L99). Until then the home screen is nearly empty; the only hint is an &ldquo;unlock at level 30&rdquo; bar at L19.</p>
+            <p class="text-sm text-slate leading-relaxed">Small leak: batteries are collected from the start of the game but mean nothing until Portal Pass, which then opens with nine tiers already full.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Q1a chain offer -->
+      <section id="q1a" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">03</span>
+          <h2 class="text-2xl font-extrabold text-navy">Q1a &middot; New IAP: The &ldquo;Cosmic Ladder&rdquo; Chain Offer</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          A chain offer, a format I&rsquo;ve seen in several other puzzle games: free steps, then a paid gate, then free steps again. It&rsquo;s a retention mechanic dressed as monetization. The free steps after each gate only pay off if the player keeps coming back, so the purchase also buys a reason to return. Cosmic Ladder is a limited-time event that runs for three days and has two paid gates.
+        </p>
+
+        <!-- Chain ladder -->
+        <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div>
+              <p class="text-xs font-mono text-navy font-semibold mb-2">Day 1 &middot; pop-up after beating Level 59, then on the home screen</p>
+              <div class="space-y-2">
+                <div class="rounded-xl border-2 border-sage/50 bg-sage/5 p-3"><p class="text-[10px] font-mono text-sage font-semibold">1 &middot; FREE</p><p class="text-xs text-navy mt-1">100 coins</p></div>
+                <div class="rounded-xl border-2 border-sage/50 bg-sage/5 p-3"><p class="text-[10px] font-mono text-sage font-semibold">2 &middot; FREE</p><p class="text-xs text-navy mt-1">1 Extra Slot</p></div>
+                <div class="rounded-xl border-2 border-coral bg-coral/10 p-3"><p class="text-[10px] font-mono text-coral font-semibold">3 &middot; GATE &middot; &#8378;149.99</p><p class="text-xs text-navy mt-1">1,500 coins + Rainbow Hole + UFO + 30 min &infin; lives</p></div>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-navy font-semibold mb-2">Day 2 &middot; icon on the home screen</p>
+              <div class="space-y-2">
+                <div class="rounded-xl border-2 border-sage/50 bg-sage/5 p-3"><p class="text-[10px] font-mono text-sage font-semibold">4 &middot; FREE</p><p class="text-xs text-navy mt-1">150 coins</p></div>
+                <div class="rounded-xl border-2 border-sage/50 bg-sage/5 p-3"><p class="text-[10px] font-mono text-sage font-semibold">5 &middot; FREE</p><p class="text-xs text-navy mt-1">30 min &infin; lives</p></div>
+                <div class="rounded-xl border-2 border-coral bg-coral/10 p-3"><p class="text-[10px] font-mono text-coral font-semibold">6 &middot; GATE &middot; &#8378;299.99</p><p class="text-xs text-navy mt-1">2,000 coins + 2 of each booster + 1 h &infin; lives</p></div>
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-mono text-navy font-semibold mb-2">Day 3 &middot; icon on the home screen</p>
+              <div class="space-y-2">
+                <div class="rounded-xl border-2 border-sage/50 bg-sage/5 p-3"><p class="text-[10px] font-mono text-sage font-semibold">7 &middot; FREE</p><p class="text-xs text-navy mt-1">300 coins</p></div>
+                <div class="rounded-xl border-2 border-gold bg-gold/15 p-3"><p class="text-[10px] font-mono text-navy font-semibold">8 &middot; FINAL PRIZE</p><p class="text-xs text-navy mt-1">500 coins + 1 of each booster + 2 h &infin; lives</p></div>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] font-mono text-slate mt-5">Free steps 1&ndash;2 are claimed back to back. A paid gate gives its reward immediately. The free steps after a gate open the next day.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">Target players</h3>
+            <p class="text-sm text-slate leading-relaxed mb-2"><strong class="text-navy">1. Non-payers.</strong> The first gate is priced as an easy first purchase, and the free steps around it make paying feel like unlocking something already in progress.</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">2. Players warming up to paying through Portal Pass.</strong> Portal Pass is the first paid event, at Level 49. Players who bought it have already shown they pay for progress; the chain gives them a next step.</p>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">When: the Level 50&ndash;70 gap</h3>
+            <p class="text-sm text-slate leading-relaxed mb-3">The order in which events were introduced:</p>
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono mb-3">
+              <span class="px-2 py-1 rounded bg-cream border border-border">L30 Star Quest</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L39 Christmas Collection</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L49 Portal Pass</span>
+              <span class="px-2 py-1 rounded bg-coral/15 border border-coral text-coral font-semibold">L59 (Very Hard) &rarr; Cosmic Ladder</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L70 Alien Delivery</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L79 Meteor Hunt</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L89 Mission Lab</span>
+              <span class="px-2 py-1 rounded bg-cream border border-border">L99 Rainbow Orb</span>
+            </div>
+            <p class="text-sm text-slate leading-relaxed">From Level 70 on, a new event arrives about every 10 levels. Between Portal Pass (L49) and Alien Delivery (L70), nothing new arrives for 21 levels, the longest gap after Level 30. That gap is the slot: players who just met the first paid event may find this offer appealing too, and non-payers may pay to reach the free rewards they can already see.</p>
+            <p class="text-sm text-slate leading-relaxed mt-3"><strong class="text-navy">Why exactly after Level 59:</strong> it&rsquo;s the Very Hard level in that gap. A player who has just beaten it is more likely to see the free rewards as something they earned rather than a sales pitch, and once two rewards feel deserved, they&rsquo;re more motivated to reach the next ones. That&rsquo;s a hypothesis, not a fact, so the trigger itself is tested in Q1c.</p>
+          </div>
+        </div>
+
+        <div class="game-tile p-6 mb-6">
+          <h3 class="font-bold text-navy mb-2">Where and how it appears</h3>
+          <ol class="text-sm text-slate leading-relaxed space-y-1.5 list-decimal pl-5">
+            <li>The player beats Level 59 and returns to the home screen. The Cosmic Ladder pop-up opens and invites them to claim their first reward.</li>
+            <li>When they close the pop-up, Cosmic Ladder stays on the home screen as an icon on the right side, where the IAP offers are, until the event ends.</li>
+            <li>They claim the two free steps back to back and land on the first gate. Paying gives the gate&rsquo;s reward on the spot.</li>
+            <li>The next free steps open the following day. On top of the icon, the game reminds the player with the pop-up again, ideally right after a hard win (a Hard or Very Hard level), when a reward feels most deserved.</li>
+            <li>It never appears on the fail screen. That moment already belongs to the Special Offer, and two offers there would compete with each other.</li>
+          </ol>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-3">Why &#8378;149.99, and why the economy holds</h3>
+        <p class="text-slate leading-relaxed mb-4">
+          The store&rsquo;s smallest coin pack is 1,000 coins for &#8378;119.99, a fixed price that is always available. The next pack is 5,000 coins for &#8378;499.99. Between them the player only meets the &#8378;299.99 Special Offer, which appears on the fail screen, and the &#8378;59.99 Weekend Offer, which is limited in time. So in the store itself there is no option between &#8378;119.99 and &#8378;499.99. I priced the gates to fill that gap without undercutting the store. The yardstick is coins per lira:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-4">
+          <div class="bg-white rounded-xl shadow-sm p-5">
+            <h4 class="font-bold text-navy text-sm mb-1">Where the gates sit on the price ladder</h4>
+            <p class="text-xs text-slate mb-4">The dashed band is the gap between the two store packs that are always available.</p>
+            <div class="mb-2">
+              <p class="text-[10px] font-mono text-slate mb-1">Today</p>
+              <div class="relative h-24 mx-3">
+                <div class="absolute left-0 right-0 top-1/2 h-px bg-border"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 h-3 rounded" style="left:20%;width:63.33%;background:rgba(255,77,141,0.10);border:1px dashed rgba(255,77,141,0.55)"></div>
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:10%;background:#fff;border:2px solid #1A0A2E;box-shadow:0 0 0 2px #fff" data-tip="Weekend Offer &middot; &#8378;59.99 &middot; limited time" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 bottom-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;60</span><br><span class="text-slate">Weekend</span></span></div><div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:20%;background:#1A0A2E;border:2px solid #1A0A2E;box-shadow:0 0 0 2px #fff" data-tip="1,000-coin pack &middot; &#8378;119.99 &middot; always in the store" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 top-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;120</span><br><span class="text-slate">1,000 coins</span></span></div><div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:50%;background:#fff;border:2px solid #1A0A2E;box-shadow:0 0 0 2px #fff" data-tip="Special Offer &middot; &#8378;299.99 &middot; fail screen only" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 top-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;300</span><br><span class="text-slate">Special Offer</span></span></div><div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:83.33%;background:#1A0A2E;border:2px solid #1A0A2E;box-shadow:0 0 0 2px #fff" data-tip="5,000-coin pack &middot; &#8378;499.99 &middot; always in the store" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 top-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;500</span><br><span class="text-slate">5,000 coins</span></span></div>
+              </div>
+            </div>
+            <div class="mb-2">
+              <p class="text-[10px] font-mono text-slate mb-1">With Cosmic Ladder</p>
+              <div class="relative h-24 mx-3">
+                <div class="absolute left-0 right-0 top-1/2 h-px bg-border"></div>
+                
+                <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:25%;background:#FF4D8D;border:2px solid #FF4D8D;box-shadow:0 0 0 2px #fff" data-tip="Cosmic Ladder gate 1 &middot; &#8378;149.99 &middot; 1,500 coins + 2 boosters + 30 min lives" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 top-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;150</span><br><span class="text-slate">Gate 1</span></span></div><div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full cursor-default" style="left:50%;background:#FF4D8D;border:2px solid #FF4D8D;box-shadow:0 0 0 2px #fff" data-tip="Cosmic Ladder gate 2 &middot; &#8378;299.99 &middot; 2,000 coins + 6 boosters + 1 h lives" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 top-5 text-[10px] leading-tight text-navy text-center whitespace-nowrap"><span class="font-semibold">&#8378;300</span><br><span class="text-slate">Gate 2</span></span></div>
+              </div>
+            </div>
+            <div class="relative h-4 mx-3 mt-6 text-[10px] font-mono text-slate">
+              <span class="absolute -translate-x-1/2" style="left:0%">&#8378;0</span><span class="absolute -translate-x-1/2" style="left:33.33%">&#8378;200</span><span class="absolute -translate-x-1/2" style="left:66.67%">&#8378;400</span><span class="absolute -translate-x-1/2" style="left:100%">&#8378;600</span>
+            </div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[10px] text-slate">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#1A0A2E"></span>Always in the store</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="border:2px solid #1A0A2E"></span>Only at certain moments</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#FF4D8D"></span>Cosmic Ladder gate</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm p-5">
+            <h4 class="font-bold text-navy text-sm mb-1">Coins per &#8378;</h4>
+            <p class="text-xs text-slate mb-4">Gate 2 gives the fewest coins per lira, so it can&rsquo;t replace the Special Offer. The whole chain lands at the 5,000-coin pack&rsquo;s rate.</p>
+            <div class="relative bar-set">
+              <div class="absolute top-0 bottom-0 border-l border-dashed" style="border-color:#7C6F9B;opacity:.5;left:calc(96px + 0.5rem + (100% - 96px - 0.5rem) * 0.8333)"></div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="1,000-coin pack &middot; 8.3 coins per &#8378; &middot; &#8378;119.99 &middot; 1,000 coins" tabindex="0">
+                <span class="text-[11px] text-navy truncate">1,000-coin pack</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:0ms;width:69.2%;background:#D4B8FF"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(69.2% + 6px)">8.3</span></div>
+              </div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="5,000-coin pack &middot; 10.0 coins per &#8378; &middot; &#8378;499.99 &middot; 5,000 coins" tabindex="0">
+                <span class="text-[11px] text-navy truncate">5,000-coin pack</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:90ms;width:83.3%;background:#D4B8FF"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(83.3% + 6px)">10.0</span></div>
+              </div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="Special Offer &middot; 8.0 coins per &#8378; &middot; &#8378;299.99 &middot; 2,400 coins + 3 boosters" tabindex="0">
+                <span class="text-[11px] text-navy truncate">Special Offer</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:180ms;width:66.7%;background:#D4B8FF"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(66.7% + 6px)">8.0</span></div>
+              </div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="Gate 1 &middot; 10.0 coins per &#8378; &middot; &#8378;149.99 &middot; 1,500 coins + 2 boosters + 30 min lives" tabindex="0">
+                <span class="text-[11px] text-navy truncate font-semibold">Gate 1</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:270ms;width:83.3%;background:#FF4D8D"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(83.3% + 6px)">10.0</span></div>
+              </div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="Gate 2 &middot; 6.7 coins per &#8378; &middot; &#8378;299.99 &middot; 2,000 coins + 6 boosters + 1 h lives" tabindex="0">
+                <span class="text-[11px] text-navy truncate font-semibold">Gate 2</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:360ms;width:55.8%;background:#FF4D8D"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(55.8% + 6px)">6.7</span></div>
+              </div>
+              <div class="grid items-center gap-2 py-1" style="grid-template-columns:96px 1fr" data-tip="Whole chain &middot; 10.1 coins per &#8378; &middot; &#8378;449.98 &middot; 4,550 coins + 12 boosters + 4 h lives" tabindex="0">
+                <span class="text-[11px] text-navy truncate font-semibold">Whole chain</span>
+                <div class="relative h-4"><div class="bar-fill absolute left-0 top-0.5 h-3 rounded-r" style="--d:450ms;width:84.2%;background:#FF4D8D"></div><span class="bar-value absolute top-0 text-[11px] font-mono text-navy" style="left:calc(84.2% + 6px)">10.1</span></div>
+              </div>
+            </div>
+            <p class="text-[10px] font-mono text-slate mt-2">Dashed line: 10 coins per &#8378;, the 5,000-coin pack&rsquo;s rate.</p>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-[10px] text-slate">
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#D4B8FF"></span>Existing offers</span>
+              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm" style="background:#FF4D8D"></span>Cosmic Ladder</span>
+            </div>
+          </div>
+        </div>
+        <div id="q1a-coins" class="overflow-x-auto bg-white rounded-xl shadow-sm mb-4 scroll-mt-28">
+          <table class="prose-table">
+            <thead><tr><th>Product</th><th class="text-right">Price</th><th class="text-right">Coins</th><th class="text-right">Coins per &#8378;</th><th>Also includes</th></tr></thead>
+            <tbody>
+              <tr><td>1,000-coin pack</td><td class="text-right">&#8378;119.99</td><td class="text-right">1,000</td><td class="text-right">8.3</td><td>&ndash;</td></tr>
+              <tr><td>5,000-coin pack</td><td class="text-right">&#8378;499.99</td><td class="text-right">5,000</td><td class="text-right">10.0</td><td>&ndash;</td></tr>
+              <tr><td>Fail Special Offer</td><td class="text-right">&#8378;299.99</td><td class="text-right">2,400</td><td class="text-right">8.0</td><td>3 boosters</td></tr>
+              <tr style="background:#FFE8F0"><td class="font-semibold">Cosmic Ladder gate 1</td><td class="text-right">&#8378;149.99</td><td class="text-right">1,500</td><td class="text-right font-semibold">10.0</td><td>2 boosters + 30 min lives</td></tr>
+              <tr style="background:#FFE8F0"><td class="font-semibold">Cosmic Ladder gate 2</td><td class="text-right">&#8378;299.99</td><td class="text-right">2,000</td><td class="text-right font-semibold">6.7</td><td>6 boosters + 1 h lives</td></tr>
+              <tr style="background:#FFE8F0"><td class="font-semibold">Whole chain (paid + free)</td><td class="text-right">&#8378;449.98</td><td class="text-right">4,550</td><td class="text-right font-semibold">10.1</td><td>12 boosters + 4 h lives</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="game-tile p-5">
+            <h3 class="font-bold text-navy text-sm mb-1">Gate 1 is a clear first purchase</h3>
+            <p class="text-xs text-slate leading-relaxed">Only &#8378;30 more than the smallest pack, for 50% more coins plus boosters and lives. A non-payer comparing the two sees an obvious deal.</p>
+          </div>
+          <div class="game-tile p-5">
+            <h3 class="font-bold text-navy text-sm mb-1">It doesn&rsquo;t replace the Special Offer</h3>
+            <p class="text-xs text-slate leading-relaxed">Gate 1 has fewer coins (1,500 vs 2,400). Gate 2 shares the Special Offer&rsquo;s price but has fewer coins per lira (6.7 vs 8.0); it trades coins for boosters and lives instead.</p>
+          </div>
+          <div class="game-tile p-5">
+            <h3 class="font-bold text-navy text-sm mb-1">Coins stay at store rate</h3>
+            <p class="text-xs text-slate leading-relaxed">Across the whole chain a player gets about 10 coins per lira, the same rate as the 5,000-coin pack at a similar spend. The extra value is boosters and lives, earned by coming back. That keeps cannibalization of coin packs low. The final prize&rsquo;s 500 coins are kept small for the same reason.</p>
+          </div>
+        </div>
+
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm">
+          <p class="text-sm text-slate leading-relaxed mb-3"><strong class="text-navy">Why do the free steps after a gate wait until the next day?</strong> This is my own design choice, not something I verified in the chain offers I saw elsewhere. Four reasons:</p>
+          <ul class="text-sm text-slate leading-relaxed space-y-1.5 list-disc pl-5">
+            <li><strong class="text-navy">Return visits:</strong> a player who paid has rewards waiting tomorrow, which turns one purchase into a reason to open the game on Day 2 and Day 3.</li>
+            <li><strong class="text-navy">Loss aversion:</strong> the waiting steps are visible and already &ldquo;theirs&rdquo;. Skipping a day feels like leaving rewards on the table.</li>
+            <li><strong class="text-navy">One decision per day:</strong> each gate gets its own day, so the second price isn&rsquo;t pushed right after the first. Hence three days for two gates.</li>
+            <li><strong class="text-navy">Softer economy impact:</strong> rewards arrive over three days instead of in one burst.</li>
+          </ul>
+          <p class="text-sm text-slate leading-relaxed mt-3">The two opening free steps are the exception on purpose: claiming twice in a row shows the chain moving and creates a sense of progress before the first price appears.</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Q1b RV -->
+      <section id="q1b" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">04</span>
+          <h2 class="text-2xl font-extrabold text-navy">Q1b &middot; New Rewarded Video: A Random-Reward Event</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          Yes, I&rsquo;d add one. Hole People&rsquo;s two rewarded videos are both reactive: they only appear at level end or when lives run out. Nothing invites the player to watch an ad on their own initiative. My proposal: a limited-time event where the player watches an ad to reveal a random reward from a board. It returns periodically, each time with a different concept (a slot machine, a card flip, mystery boxes), but the core is always the same: watch, reveal, collect.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <div class="flex flex-col gap-5">
+            <div class="game-tile p-6 flex-1">
+              <h3 class="font-bold text-navy mb-2">Where and when</h3>
+              <p class="text-sm text-slate leading-relaxed mb-2">An event icon on the home screen while the event is live. Three to five tries a day, reset daily. The board shows every possible prize up front, including a few rare big ones.</p>
+              <p class="text-sm text-slate leading-relaxed mb-2"><strong class="text-navy">Why it unlocks around Level 20&ndash;30:</strong> before Level 30 the game has no events at all; the home screen is nearly empty. This fills that gap, and it does so early, while the player is still forming habits: rewards waiting every day teach them to open the game daily from the start.</p>
+              <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why every prize is shown:</strong> when the player&rsquo;s own reward is revealed, they compare it with the big prizes still on the board. That comparison is what makes them want one more try, and one more try means one more rewarded video.</p>
+            </div>
+            <div class="game-tile p-6 flex-1">
+              <h3 class="font-bold text-navy mb-2">Who sees it</h3>
+              <p class="text-sm text-slate leading-relaxed">Everyone, but the main target is non-payers, who today have few ways to get boosters. No Ads buyers see it too: No Ads removes forced ads, not rewarded ones, so this keeps them earning ad revenue by choice.</p>
+            </div>
+            <div class="game-tile p-6 flex-1">
+              <h3 class="font-bold text-navy mb-2">What&rsquo;s in the pool</h3>
+              <p class="text-sm text-slate leading-relaxed">Mostly small boosters and 15&ndash;30 minutes of unlimited lives. Few coins, so it doesn&rsquo;t compete with coin packs. The rare big prizes are there to be seen more than won.</p>
+            </div>
+          </div>
+          <div class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+              <figure class="shot game-tile p-3">
+                <img src="assets/img/yarnloop_disco_frenzy.jpg" alt="Yarn Loop Disco Frenzy reward board unlocked with a rewarded video" loading="lazy">
+                <figcaption>Yarn Loop&rsquo;s Disco Frenzy: watch an ad to spin a reward board.</figcaption>
+              </figure>
+              <figure class="shot game-tile p-3">
+                <img src="assets/img/colorblockjam_block_arcade.jpg" alt="Color Block Jam Block Arcade board of hidden prizes with one free round a day" loading="lazy">
+                <figcaption>Color Block Jam&rsquo;s Block Arcade: one free round a day on a board of hidden prizes.</figcaption>
+              </figure>
+            </div>
+            <div class="game-tile p-6">
+              <h3 class="font-bold text-navy mb-2">Why it works: the pull of an unknown prize</h3>
+              <p class="text-sm text-slate leading-relaxed">The random reward is the point. A fixed reward (&ldquo;watch for 1 booster&rdquo;) is a simple trade, and many players decline it. An unknown reward, with a big prize visible on the board, works like a slot machine: each tap might be the jackpot, and that anticipation is what makes people tap again. Psychologists call this a variable reward schedule, and it&rsquo;s the strongest driver of repeat behaviour. The pull is strongest right after a small reward: the jackpot is still visible on the board, it feels within reach, and the player watches another ad to try again. Here it&rsquo;s used to get more people to choose a rewarded ad. Because the player pays with attention, not money, it stays clear of the rules app stores apply to paid random rewards.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-3">How it affects the game</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-5">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-sage font-medium">Player experience</span>
+            <p class="text-sm text-slate leading-relaxed mt-2">Fully opt-in and never inside a level, so nothing interrupts play. The rewards (boosters, lives) help exactly where players get stuck: Hard and Very Hard levels. Because it&rsquo;s a temporary event with a new concept each time, it stays a treat rather than a daily chore. The risk is fatigue, which the daily try limit controls.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-sage font-medium">Retention</span>
+            <p class="text-sm text-slate leading-relaxed mt-2">Each run is short, for example three days, and tries reset daily, so while it&rsquo;s live there&rsquo;s a reason to open the game every day. Because it returns periodically, those visits come back with every run instead of fading after the first one, and a new concept each time gives returning players something new. Free boosters and lives also help players through a hard level instead of quitting at it.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-sage font-medium">Ad revenue (IAA)</span>
+            <p class="text-sm text-slate leading-relaxed mt-2">This is the direct win: more rewarded impressions per DAU. Today the two rewarded videos only appear when a level ends or lives run out. This one is opened on purpose, several times a day. Rewarded videos also typically earn a higher eCPM than interstitials, because viewers are engaged and watch to the end.</p>
+          </div>
+        </div>
+        <div class="game-tile p-6">
+          <span class="text-xs font-mono text-coral font-medium">IAP revenue</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-2">
+            <p class="text-sm text-slate leading-relaxed">The main risk: free boosters and lives reduce the need to buy coins, so some IAP could be cannibalized. Three controls: a pool weighted toward small items, few coins, and a daily try cap. There&rsquo;s also a possible upside I&rsquo;d want to test rather than assume: players who try boosters for free learn their value and may buy them later.</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">A fourth control, state-based rewards:</strong> the odds can shift with the player&rsquo;s situation. A player about to run out of lives is more likely to get 15 minutes of unlimited lives, which keeps them playing, and so seeing more ads, instead of leaving. A player with a healthy coin balance gets fewer coins. The board still shows the same prizes; only the odds move.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Q1c measurement -->
+      <section id="q1c" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">05</span>
+          <h2 class="text-2xl font-extrabold text-navy">Q1c &middot; How I&rsquo;d Measure Success</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          The goal is total revenue, so the decision metric is <strong class="text-navy">revenue per eligible user</strong>: IAP plus ad revenue, divided by every player assigned to a group, over a fixed window. I&rsquo;d still track ARPDAU, split into IAP and IAA, but not decide on it: if a change moves retention, the number of daily active users moves too, and ARPDAU can rise or fall for that reason alone. Splitting IAP from IAA matters because the RV event should raise ad revenue, and the main risk is that it lowers IAP at the same time.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-[4fr_5fr] gap-6 mb-6">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-3">Test design: 2&times;2</h3>
+            <p class="text-sm text-slate leading-relaxed mb-4">The two changes affect each other: boosters and lives from the RV event lower the need for the chain&rsquo;s contents, and the chain&rsquo;s rewards lower the need to watch. Two separate tests would miss that. One test with four arms shows each change on its own and what happens when both run together.</p>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs mb-4">
+              <div></div>
+              <div class="font-mono text-[10px] text-slate py-1">No RV event</div>
+              <div class="font-mono text-[10px] text-slate py-1">RV event</div>
+              <div class="font-mono text-[10px] text-slate flex items-center justify-end pr-2">No chain</div>
+              <div class="rounded-lg bg-cream border border-border py-3 font-semibold text-navy">Control</div>
+              <div class="rounded-lg bg-sage/10 border border-sage/50 py-3 font-semibold text-navy">RV only</div>
+              <div class="font-mono text-[10px] text-slate flex items-center justify-end pr-2">Chain</div>
+              <div class="rounded-lg bg-coral/10 border border-coral/50 py-3 font-semibold text-navy">Chain only</div>
+              <div class="rounded-lg bg-gold/20 border border-gold py-3 font-semibold text-navy">Both</div>
+            </div>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">The trigger comes next.</strong> If the chain wins, a second test runs on the chain alone. Players are assigned the moment they beat Very Hard Level 59: half get the pop-up right away, half one level later, after an ordinary win at Level 60. The two halves are the same players at the same point in the game; the only difference is whether the offer follows a hard win. Gate 1 conversion and revenue per eligible user then show whether the &ldquo;earned after a hard win&rdquo; idea from Q1a really works. Comparing Level 59 with an earlier level such as 51 would mix in other differences: players at 59 have played more, and some who quit in between would never see the offer. That would answer &ldquo;earlier or later?&rdquo;, not &ldquo;does the hard win matter?&rdquo;.</p>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-3">Who&rsquo;s in it, and when they&rsquo;re assigned</h3>
+            <ul class="text-sm text-slate leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-navy">Both draws happen at once.</strong> When a player reaches the RV event&rsquo;s unlock level, two independent draws decide their group: whether they get RV events, and whether they will get the chain when they beat Level 59. Each draw uses the player ID, so once made it never changes: a player never sees two versions and can&rsquo;t move between groups because of how they play. Both are stratified by platform (iOS/Android), country and payer status, so the four groups start out alike.</li>
+              <li><strong class="text-navy">Why not draw the chain at Level 59?</strong> Free boosters and lives from the RV event can help players get past levels they would otherwise quit on. If the chain draw waited until Level 59, the players reaching it in the RV and no-RV arms would be different people, and comparing them would be unfair. Drawing both at the same moment keeps all four groups alike; the RV event carrying more players to Level 59 then becomes part of its measured effect, not a bias.</li>
+              <li><strong class="text-navy">No one is dropped for what they did after assignment.</strong> Each reading uses every player in its group: everyone assigned for the RV event, everyone who beat Level 59 for the chain, whether they bought, came back on Day 2 or quit. Judging only the players who bought or finished the chain would make it look better than it is, because they are the most engaged players to begin with. This is called intention-to-treat analysis.</li>
+              <li><strong class="text-navy">Segments fixed before the test.</strong> Non-payers vs. Portal Pass buyers, by what they had done when assigned. A non-payer who buys Portal Pass during the test stays a non-payer in the analysis; moving them would use the test&rsquo;s own effect to define the groups.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed mb-3"><strong class="text-navy">Two entry points, players at different speeds.</strong> The RV event unlocks around Level 20&ndash;30; the chain appears at Level 59. Some players get from one to the other in a day, some take weeks, some never arrive. This is how the test handles that, and which players each answer is read on:</p>
+          <ul class="text-sm text-slate leading-relaxed space-y-1.5 list-disc pl-5">
+            <li><strong class="text-navy">Each player&rsquo;s clocks start at their own moments.</strong> The RV event takes effect at assignment. The chain&rsquo;s draw is already made, but nothing happens until the player beats Level 59, whether that&rsquo;s three days later, three weeks later or never. A player who never gets there stays in their group with whatever they spent.</li>
+            <li><strong class="text-navy">The RV event is read on everyone assigned:</strong> both RV arms against both no-RV arms.</li>
+            <li><strong class="text-navy">The chain is read on players who beat Level 59, within each RV arm:</strong> Chain only vs. Control, and Both vs. RV only. That comparison is fair because the chain changes nothing before Level 59, so within the same RV arm the chain and no-chain players reaching it are alike.</li>
+            <li><strong class="text-navy">The interaction is read on everyone assigned.</strong> I compare the chain&rsquo;s lift with RV events (Both minus RV only) to its lift without them (Chain only minus Control). For example, if revenue per player is &#8378;10 in Control, &#8378;13 in Chain only, &#8378;11 in RV only and &#8378;12 in Both, the chain adds &#8378;3 without RV events but only &#8378;1 with them: the RV event&rsquo;s free rewards are taking from the chain. It is a noisier number, since players who never reach Level 59 are in it, so it is a secondary result; the ship decisions rest on the two readings above.</li>
+            <li><strong class="text-navy">The RV event isn&rsquo;t always live.</strong> It runs periodically, so a player&rsquo;s chain days can fall between two runs, which waters the interaction down. The RV calendar is known by day, so every player is flagged, with the same rule in all four arms, by whether an RV event was live during their chain days, and the interaction is also read on the overlapping players. The main result stays on everyone, because the shipped game will have periodic RV events too.</li>
+            <li><strong class="text-navy">Slow and existing players are included.</strong> Existing players below the unlock level join as well as new installs, so the players reaching Level 59 aren&rsquo;t only the fastest ones. The draw spreads them evenly across the groups, so they don&rsquo;t bias the result, but they behave differently, so results are also reported for new vs. existing players and by enrollment week.</li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[7fr_4fr] gap-6 mb-6">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-3">How long: enrollment vs. observation</h3>
+            <p class="text-sm text-slate leading-relaxed mb-3">Two different clocks. A player who joins on the last day of enrollment still needs time to go through the chain and be observed afterwards.</p>
+            <div class="overflow-x-auto">
+              <table class="prose-table">
+                <thead><tr><th>Phase</th><th>Length</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-semibold">Enrollment</td><td>At least 14 days</td><td>Two weekends and at least one full run of the RV event. Kept open longer if needed, until enough enrolled players have beaten Level 59 to read the chain.</td></tr>
+                  <tr><td class="font-semibold">Chain window</td><td>Days 1&ndash;3 after beating Level 59</td><td>Each player&rsquo;s own run of Cosmic Ladder</td></tr>
+                  <tr><td class="font-semibold">After the chain</td><td>Days 4&ndash;10 after beating Level 59</td><td>7 days after the chain ends. Every player who beat Level 59 is measured over the same 10 days, whether they bought or not</td></tr>
+                  <tr><td class="font-semibold">RV window</td><td>Days 1&ndash;7 after assignment</td><td>Starts when the player reaches the unlock level and both draws are made</td></tr>
+                  <tr><td class="font-semibold">Long-term</td><td>Day 30 after assignment</td><td>From assignment for the RV event and the interaction, from beating Level 59 for the chain; waits until the last player has 30 days of data</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-3">Sample size and noisy revenue</h3>
+            <ul class="text-sm text-slate leading-relaxed space-y-2 list-disc pl-5">
+              <li><strong class="text-navy">Size the test before it starts.</strong> First agree with the team on the smallest lift that would be worth shipping. Then a power analysis tells how many players the test needs to reliably see a lift that size. Because spending is so uneven, a revenue test usually needs far more players than a retention or conversion test.</li>
+              <li><strong class="text-navy">Big spenders stay in.</strong> A few players drive much of the revenue, and their spending is real revenue. The main result uses raw revenue; a winsorized version (extreme values capped) is a sensitivity check, not the answer.</li>
+              <li><strong class="text-navy">Break revenue down:</strong> payer conversion &times; ARPPU, to see whether more people pay or the same people pay more.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm mb-6">
+          <table class="prose-table">
+            <thead><tr><th>Role</th><th>Metric</th><th>Chain offer</th><th>RV random-reward event</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">Primary</td><td>Revenue per eligible user (IAP + ads)</td><td>10 days from beating Level 59 (3-day chain + 7 days after); day 30 for the final call</td><td>7 days from reaching the unlock level; day 30 for the final call</td></tr>
+              <tr><td class="font-semibold">Secondary</td><td>IAP conversion, IAP ARPU, ad revenue per user</td><td>Payer conversion among non-payers; gate 1 conversion and gate 1 &rarr; gate 2, by segment</td><td>Ad revenue per user; RV impressions per DAU</td></tr>
+              <tr><td class="font-semibold">Guardrail</td><td>D7/D30 retention, level progression</td><td>Revenue from the 1,000-coin pack, Special Offer and Portal Pass (cannibalization); median coin balance</td><td>IAP revenue and booster/coin purchases (cannibalization); interstitials per DAU</td></tr>
+              <tr><td class="font-semibold">Diagnostic</td><td>How the feature is used</td><td>Share of payers returning on Day 2 and Day 3 to claim; step completion</td><td>Event participation; tries used per participant</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm">
+          <p class="text-sm text-slate leading-relaxed mb-3"><strong class="text-navy">What would make me ship:</strong></p>
+          <ul class="text-sm text-slate leading-relaxed space-y-1.5 list-disc pl-5">
+            <li>A statistically significant lift in revenue per eligible user at least as large as the agreed minimum, and no retention drop beyond what the team has agreed it can accept. Both limits depend on the company&rsquo;s goals for the game, so they are set with the team before the test starts, not after the results are in.</li>
+            <li><strong class="text-navy">Chain offer:</strong> most of the lift must be new money, not purchases moved from other offers into a new box. How much of a drop in other offers is acceptable is agreed with the team before the test.</li>
+            <li><strong class="text-navy">RV event:</strong> IAP revenue must not fall significantly. If it does, shrink the reward pool and retest before giving up on it.</li>
+            <li><strong class="text-navy">Neutral result:</strong> look by segment. If it only works for non-payers, ship it only to them.</li>
+            <li><strong class="text-navy">After launch:</strong> keep a random holdout on the old experience for 30 days and compare it with everyone else, to check the lift isn&rsquo;t just novelty. Its size comes from the same power analysis; with big spenders in the mix, 5% would likely be too noisy.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 6: Q2 Bonanza -->
+      <section id="q2" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">06</span>
+          <h2 class="text-2xl font-extrabold text-navy">Q2 &middot; Borrowing Yarn Loop&rsquo;s Fortune Bonanza</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          I picked Yarn Loop from <a href="https://appmagic.rocks/top-charts/apps?tag=243715" target="_blank" rel="noopener" class="text-coral font-semibold hover:underline">AppMagic&rsquo;s December 2026 top-grossing chart</a> for the &ldquo;Sort&rdquo; tag, where it ranks 5th. After going through every event I saw in Yarn Loop up to where I stopped playing, I chose Fortune Bonanza as the monetization feature that could be adapted to Hole People with the least risk.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-[4fr_3fr] gap-6 mb-6">
+          <figure class="game-tile p-4">
+            <img src="assets/img/appmagic_sort_top_grossing_dec2026.png" alt="AppMagic top grossing chart for the Sort tag, December 2026, with Yarn Loop in 5th place" class="w-full rounded-lg" loading="lazy">
+            <figcaption class="text-[11px] font-mono text-slate mt-3"><a href="https://appmagic.rocks/top-charts/apps?tag=243715" target="_blank" rel="noopener" class="text-coral hover:underline">AppMagic</a>, top grossing, &ldquo;Sort&rdquo; tag, December 2026. Yarn Loop: 5th, above $500K.</figcaption>
+          </figure>
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">How it works</h3>
+            <p class="text-sm text-slate leading-relaxed mb-4">A short, limited-time event. Each level you win fills the next step of a reward ladder, but the rewards stay locked until you pay &#8378;299.99 (&ldquo;20% off&rdquo;).</p>
+            <div class="grid grid-cols-4 gap-2 mb-4">
+              <div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">1 win</p><p class="text-sm font-bold text-navy">40</p></div>
+              <div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">3 wins</p><p class="text-sm font-bold text-navy">80</p></div>
+              <div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">6 wins</p><p class="text-sm font-bold text-navy">120</p></div>
+              <div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">9 wins</p><p class="text-sm font-bold text-navy">200</p></div>
+            </div>
+            <p class="text-xs font-mono text-slate mb-4">&hellip; up to a grand prize of 3,080 coins in total.</p>
+            <h3 class="font-bold text-navy mb-2">Why it works</h3>
+            <ul class="text-sm text-slate leading-relaxed space-y-1 list-disc pl-5">
+              <li><strong class="text-navy">Ownership:</strong> the coins feel earned, and nobody wants to leave them behind.</li>
+              <li><strong class="text-navy">Visible value:</strong> before buying, the player sees their progress and the rewards they&rsquo;ll get, so the offer&rsquo;s value feels concrete.</li>
+              <li><strong class="text-navy">Time pressure:</strong> the clock says decide now.</li>
+              <li><strong class="text-navy">More play:</strong> players play more levels to fill the ladder. In Yarn Loop, where ads start around the same point, that also means more ad impressions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-[4fr_5fr] gap-6 mb-6">
+          <div class="game-tile p-6">
+            <h3 class="font-bold text-navy mb-2">Why Fortune Bonanza, and how I&rsquo;d adapt it</h3>
+            <p class="text-sm text-slate leading-relaxed mb-3">Yarn Loop shows Fortune Bonanza early, around Level 20, when levels haven&rsquo;t got hard yet. Players win quickly, so the steps fill fast and the full ladder feels within reach in a single session. Hole People&rsquo;s early game is easy in the same way: my first loss came at Level 29. That makes the early levels the right place for it.</p>
+            <p class="text-sm text-slate leading-relaxed mb-3">A space theme, with &ldquo;Starlight Trail&rdquo; as a working name. Rewards are coins only, as in Fortune Bonanza and other games that run this format, with the total kept close to the store&rsquo;s coins-per-lira rate (see <a href="#q1a-coins" class="text-coral font-semibold hover:underline">Q1a</a>). It runs for 24 hours and appears when the player finishes Level 14, a little earlier than in Yarn Loop: onboarding has just ended, and an offer waiting on the home screen gives the player a reason to come back.</p>
+            <p class="text-sm text-slate leading-relaxed">One price for everyone, &#8378;149.99: at Level 15 this is among the player&rsquo;s first chances to buy anything, so there&rsquo;s no payer history to segment by yet. Before the 24 hours run out, a reminder tells the player their coins are about to disappear. And it&rsquo;s never scheduled on top of Star Quest&rsquo;s unlimited-life window.</p>
+          </div>
+          <div class="space-y-5">
+            <div class="grid grid-cols-2 gap-4 content-start">
+              <figure class="shot game-tile p-3">
+                <img src="assets/img/yarnloop_fortune_bonanza.jpg" style="max-height:310px" alt="Yarn Loop Fortune Bonanza reward ladder for 299.99 TRY" loading="lazy">
+                <figcaption>Fortune Bonanza: wins fill the ladder, &#8378;299.99 unlocks it.</figcaption>
+              </figure>
+              <figure class="shot game-tile p-3">
+                <img src="assets/img/yarnloop_next_level_nudge.jpg" style="max-height:310px" alt="Yarn Loop home screen pointing the player to the next level with a Tap to play the next level prompt" loading="lazy">
+                <figcaption>Yarn Loop&rsquo;s home screen points the player straight at the next level.</figcaption>
+              </figure>
+            </div>
+            <div class="game-tile p-6">
+              <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">The push to play one more level.</strong> When a Yarn Loop player returns to the home screen, the game points them straight at the next level (&ldquo;Tap to play the next level!&rdquo;). Placing Starlight Trail right after Level 14 is my way of creating the same pull in Hole People: back on the home screen, the ladder shows the next reward one win away.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-6">
+          <h3 class="font-bold text-navy mb-1">The Starlight Trail ladder</h3>
+          <p class="text-sm text-slate leading-relaxed mb-4">Same shape as Fortune Bonanza: each win fills the next step, and &#8378;149.99 unlocks everything filled so far and the rest as it fills. Six steps, coins only, 1,500 coins in total: 10 coins per lira, the rate of the store&rsquo;s 5,000-coin pack, so it doesn&rsquo;t undercut the store. Fifteen wins in 24 hours is reachable in the early game, where levels are still easy.</p>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2"><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">1 win</p><p class="text-sm font-bold text-navy">50</p></div><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">3 wins</p><p class="text-sm font-bold text-navy">100</p></div><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">6 wins</p><p class="text-sm font-bold text-navy">150</p></div><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">9 wins</p><p class="text-sm font-bold text-navy">250</p></div><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">12 wins</p><p class="text-sm font-bold text-navy">350</p></div><div class="rounded-lg bg-cream border border-border p-2 text-center"><p class="text-[10px] font-mono text-slate">15 wins</p><p class="text-sm font-bold text-navy">600</p></div></div>
+          <p class="text-xs font-mono text-slate mt-3">Coins per step; the last step is the largest so the full ladder is worth finishing.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 md:p-6 mb-6">
+          <h3 class="font-bold text-navy mb-1">Same price, never at the same time</h3>
+          <p class="text-sm text-slate leading-relaxed mb-2">Starlight Trail costs the same as the first gate of Cosmic Ladder from <a href="#q1a-coins" class="text-coral font-semibold hover:underline">Q1a</a>, but the two never meet. Starlight Trail is a one-day event at Level 15; Cosmic Ladder only appears after Level 59, more than 40 levels later.</p>
+          <div class="relative h-52 md:h-36 mx-6 md:mx-10">
+            <div class="absolute left-0 right-0 top-1/2 h-px bg-border"></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full cursor-default" style="left:21.43%;background:#E0A800;border:2px solid #E0A800;box-shadow:0 0 0 2px #fff" data-tip="Starlight Trail &middot; after Level 14 &middot; &#8378;149.99 for everyone &middot; 24 hours" tabindex="0"><span class="absolute left-1/2 -translate-x-[15%] top-6 text-left text-[11px] leading-snug whitespace-nowrap"><span class="block font-semibold text-navy">L15 &middot; Starlight Trail</span><span class="block text-slate">&#8378;149.99 &middot; 24 h &middot; everyone</span></span></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full cursor-default" style="left:70.00%;background:#fff;border:2px solid #7C6F9B;box-shadow:0 0 0 2px #fff" data-tip="Portal Pass &middot; Level 49 &middot; &#8378;599.99 &middot; already in the game" tabindex="0"><span class="absolute left-1/2 -translate-x-1/2 bottom-6 text-center text-[11px] leading-snug whitespace-nowrap"><span class="block font-semibold text-navy">L49 &middot; Portal Pass</span><span class="block text-slate">&#8378;599.99 &middot; existing</span></span></div>
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 rounded-full cursor-default" style="left:84.29%;background:#FF4D8D;border:2px solid #FF4D8D;box-shadow:0 0 0 2px #fff" data-tip="Cosmic Ladder &middot; after Level 59 &middot; gate 1 &#8378;149.99, gate 2 &#8378;299.99 &middot; 3 days" tabindex="0"><span class="absolute left-1/2 -translate-x-[85%] top-[4.5rem] md:top-6 text-right text-[11px] leading-snug whitespace-nowrap"><span class="block font-semibold text-navy">L59 &middot; Cosmic Ladder</span><span class="block text-slate">&#8378;149.99 + &#8378;299.99 &middot; 3 days</span></span></div>
+          </div>
+          <div class="relative h-4 mx-6 md:mx-10 text-[10px] font-mono text-slate"><span class="absolute -translate-x-1/2" style="left:0.00%">L0</span><span class="absolute -translate-x-1/2" style="left:14.29%">L10</span><span class="absolute -translate-x-1/2" style="left:28.57%">L20</span><span class="absolute -translate-x-1/2" style="left:42.86%">L30</span><span class="absolute -translate-x-1/2" style="left:57.14%">L40</span><span class="absolute -translate-x-1/2" style="left:71.43%">L50</span><span class="absolute -translate-x-1/2" style="left:85.71%">L60</span><span class="absolute -translate-x-1/2" style="left:100.00%">L70</span></div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 mt-4 text-[10px] text-slate">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#E0A800"></span>Starlight Trail (Q2)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:#FF4D8D"></span>Cosmic Ladder (Q1a)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="border:2px solid #7C6F9B"></span>Existing offer</span>
+          </div>
+        </div>
+
+        <div class="game-tile p-6 mb-6">
+              <h3 class="font-bold text-navy mb-2">Risks</h3>
+              <p class="text-sm text-slate leading-relaxed">Cannibalizing coin packs and the Weekend Offer. Coin inflation in the economy. Event fatigue. The perception of &ldquo;rewards locked behind money&rdquo;. And two paid offers on the home screen at once: on one of my devices the No Ads offer was already there from Level 14.</p>
+            </div>
+
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm">
+          <p class="text-sm text-slate leading-relaxed mb-3"><strong class="text-navy">Validation before full launch.</strong> The same approach as Q1c:</p>
+          <ul class="text-sm text-slate leading-relaxed space-y-1.5 list-disc pl-5">
+            <li><strong class="text-navy">Assignment:</strong> once, by player ID, when the player finishes Level 14. Everyone assigned stays in the analysis, whether they buy or not. At that point almost no one has paid yet, so there are no payer segments to split by.</li>
+            <li><strong class="text-navy">Primary metric:</strong> revenue per eligible user over a fixed window. ARPDAU is tracked but not used for the decision: it divides revenue by the players active that day, so if Starlight Trail brings more players back, that number grows too and ARPDAU can fall even while total revenue rises.</li>
+            <li><strong class="text-navy">Ads may play a small part here.</strong> Depending on the ad schedule, many players see few or no ads while Starlight Trail is live: Yarn Loop&rsquo;s first interstitial came at Level 20, and in Hole People it came after Level 15 on one of my devices and at Level 90 on the other. So I&rsquo;d expect the effect mainly in IAP, and read ad revenue separately for players who already see ads.</li>
+            <li><strong class="text-navy">Secondary:</strong> Starlight Trail purchase rate, first-purchase conversion, ARPPU, and levels played per user, since the event should make people play more.</li>
+            <li><strong class="text-navy">Guardrails:</strong> revenue from coin packs and the Weekend Offer (cannibalization), retention and median coin balance.</li>
+            <li><strong class="text-navy">Size and duration:</strong> a power analysis based on the smallest lift worth shipping; enrollment stays open until there are enough players, then each one is observed for a fixed period. Big spenders stay in the main result.</li>
+            <li><strong class="text-navy">Ship if</strong> the lift clears the minimum agreed with the team, retention stays within the limit the team accepts, and most of the lift is new revenue rather than moved from other offers.</li>
+            <li><strong class="text-navy">Roll out in stages:</strong> a small share of players first, then wider, checking the guardrails at each step. As in Q1c, a random holdout stays on the old experience for 30 days to confirm the lift isn&rsquo;t just novelty.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 7: Q3 ARPDAU -->
+      <section id="q3" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">07</span>
+          <h2 class="text-2xl font-extrabold text-navy">Q3 &middot; ARPDAU Fell 10% in Two Weeks, DAU Flat</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-6">
+          The question is about &ldquo;one of our titles&rdquo;, so the approach below works for any game; where an example helps, I use Hole People, the title I know best. If DAU is flat, the number of players didn&rsquo;t change, so the 10% drop isn&rsquo;t about losing players: each player is bringing in about 10% less, and total revenue fell about 10% with it. My approach is to work from broad to narrow. ARPDAU is built from a few parts that multiply or add up to it, so I split it into those parts and look for the one that moved. Each split rules out part of the search, and I start with the checks that are fastest to run.
+        </p>
+
+        <!-- ARPDAU tree -->
+        <div class="bg-white rounded-xl shadow-sm p-5 md:p-8 mb-6">
+          <div class="flex justify-center">
+            <div class="rounded-xl bg-navy text-white px-5 py-3 text-center">
+              <p class="font-extrabold">ARPDAU</p>
+              <p class="text-[11px] text-white/70">average revenue per daily player = ad revenue + purchase revenue</p>
+            </div>
+          </div>
+          <div class="tree-line h-5"></div>
+          <div class="hidden md:block border-t-2 border-lavender mx-[25%]"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10">
+            <div>
+              <div class="hidden md:block tree-line h-5"></div>
+              <div class="rounded-xl border-2 border-sage bg-sage/10 px-4 py-3 text-center">
+                <p class="font-bold text-navy">Ad revenue per player (IAA)</p>
+                <p class="text-[11px] text-slate">ads seen per player &times; what each ad earns</p>
+              </div>
+              <div class="tree-line h-4"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-lg bg-cream border border-border px-3 py-2 text-center"><p class="text-xs font-semibold text-navy">Ads seen per player</p><p class="text-[10px] text-slate">split by ad type: interstitial, rewarded video, banner</p></div>
+                <div class="rounded-lg bg-cream border border-border px-3 py-2 text-center"><p class="text-xs font-semibold text-navy">eCPM</p><p class="text-[10px] text-slate">earnings per 1,000 ads shown; split by ad network and country</p></div>
+              </div>
+            </div>
+            <div>
+              <div class="hidden md:block tree-line h-5"></div>
+              <div class="rounded-xl border-2 border-coral bg-coral/10 px-4 py-3 text-center">
+                <p class="font-bold text-navy">Purchase revenue per player (IAP)</p>
+                <p class="text-[11px] text-slate">share of players who pay &times; what each payer spends</p>
+              </div>
+              <div class="tree-line h-4"></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div class="rounded-lg bg-cream border border-border px-3 py-2 text-center"><p class="text-xs font-semibold text-navy">Payer conversion</p><p class="text-[10px] text-slate">share of daily players who buy something</p></div>
+                <div class="rounded-lg bg-cream border border-border px-3 py-2 text-center"><p class="text-xs font-semibold text-navy">ARPPU</p><p class="text-[10px] text-slate">revenue per paying player: number of purchases &times; average purchase value</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-2">a) Breakdowns, in order</h3>
+        <p class="text-slate leading-relaxed mb-4">The order matters: each step is quick to check and narrows what the next one has to look at.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">0 &middot; Is the drop real?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">Check reporting delays, a missing ad network report, currency effects and refunds. Hole People&rsquo;s prices are in lira; if revenue is reported in dollars, a weaker lira alone lowers the reported number.</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why first:</strong> it takes minutes, and every hour spent explaining a drop that isn&rsquo;t real is wasted.</p>
+          </div>
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">1 &middot; Ads or purchases?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">See which side fell: ad revenue, purchase revenue, or both.</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why:</strong> the two sides have different causes and different owners. Ads lead to the ad networks and ad settings; purchases lead to offers, prices, the economy and the store. This one split rules out about half of the hypotheses.</p>
+          </div>
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">2 &middot; When did it start, and how fast?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">Plot daily revenue over the two weeks. Did it drop on one day, or slide down little by little?</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why:</strong> a drop that happens overnight usually has a single trigger: a new app version, a changed setting, an ad network update. Then the date tells you what to look at. A slow slide usually comes from something that builds up: the season, a change in who the players are, or the economy.</p>
+          </div>
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">3 &middot; If ads fell: fewer ads, or cheaper ads?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">Did each player see fewer ads, or did each ad earn less (eCPM)? Then split by ad type, ad network and fill rate (how often an ad was actually available to show).</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why:</strong> fewer ads points inside the game (ad frequency, No Ads buyers, a broken ad slot); cheaper ads usually points outside it (the ad market or a network).</p>
+          </div>
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">4 &middot; If purchases fell: fewer buyers, or smaller baskets?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">Are fewer players buying, or are buyers spending less? Then look product by product: coin packs, the Special Offer, Portal Pass, bundles. Which one fell?</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why:</strong> fewer buyers suggests something blocks or discourages buying, such as a broken purchase flow or a missing offer. Smaller baskets suggests big spenders spending less, for example because an event ended. A single product falling usually leads straight to its cause.</p>
+          </div>
+          <div class="game-tile p-5">
+            <p class="text-xs font-mono text-coral font-semibold mb-1">5 &middot; Who exactly is affected?</p>
+            <p class="text-sm text-slate leading-relaxed mb-2">Split the drop by group: iOS vs. Android, country, app version, new vs. long-time players, payers vs. non-payers, and how far into the game players are.</p>
+            <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Why:</strong> if the drop sits in one group, the cause is usually something only that group has: one platform&rsquo;s update, one country&rsquo;s ad market. And a flat DAU can hide a change in who is playing: the same number of players, but more of them from lower-paying countries.</p>
+          </div>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-3">b) Hypotheses</h3>
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm mb-8">
+          <table class="prose-table">
+            <thead><tr><th>#</th><th>Hypothesis</th><th>Why I&rsquo;d consider it</th><th>What the data would show</th></tr></thead>
+            <tbody>
+              <tr><td class="font-mono">H1</td><td class="font-semibold">Seasonal drop in ad prices</td><td>Advertisers spend most in late November (Black Friday) and pull back after it. If the two weeks follow that peak, ad prices fall for every game.</td><td>eCPM down on all networks and countries, number of ads unchanged; other games see the same</td></tr>
+              <tr><td class="font-mono">H2</td><td class="font-semibold">Technical ad problem: an ad SDK update, a mediation setting, a network outage</td><td>Ad tools are updated often, and one bad update can stop ads from loading on a whole platform.</td><td>A sudden fall in ads shown on one network, platform or app version</td></tr>
+              <tr><td class="font-mono">H3</td><td class="font-semibold">Ad frequency changed: a test, a new cap, ads starting at a later level</td><td>On my two devices the first interstitial came at different levels (after Level 15 vs. Level 90), so the game is likely already testing ad timing.</td><td>Fewer interstitials per player, concentrated in one test group</td></tr>
+              <tr><td class="font-mono">H4</td><td class="font-semibold">Event or offer calendar: a big event or sale ended, an offer broke, a price changed</td><td>Hole People runs seasonal events such as Christmas Collection. When one ends, the revenue it brought ends with it.</td><td>Revenue drops for one product or event, on a date that matches the calendar</td></tr>
+              <tr><td class="font-mono">H5</td><td class="font-semibold">Player mix changed: marketing shifted to lower-paying countries or platforms, or more new players</td><td>Flat DAU only says the number of players stayed the same, not who they are.</td><td>Revenue per player unchanged inside each group, but the size of the groups changed</td></tr>
+              <tr><td class="font-mono">H6</td><td class="font-semibold">Economy or difficulty changed: an update made the game easier or more generous</td><td>Many purchases happen at the fail screen (continues, the Special Offer). Fewer fails means fewer of those moments.</td><td>Fewer continue and booster purchases, coin balances up, fewer failed levels</td></tr>
+              <tr><td class="font-mono">H7</td><td class="font-semibold">Top spenders reached the last level</td><td>The most engaged players are also the first to run out of levels, and they are often the biggest spenders.</td><td>Payers piling up at the last level, spend per payer down</td></tr>
+              <tr><td class="font-mono">H8</td><td class="font-semibold">Store or payment problem: a bug in the purchase flow, one payment method failing</td><td>This cuts purchases without touching DAU, which matches the case.</td><td>As many players start a purchase, fewer finish it; more support tickets</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-3">c) Teams I&rsquo;d work with</h3>
+        <div class="flex flex-wrap gap-2 mb-8">
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Data / BI</strong> &middot; checking the data, the breakdowns, a dashboard</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Ad Monetization</strong> &middot; ad networks, settings, eCPM benchmarks</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Engineering / QA</strong> &middot; releases, ad SDKs, purchase bugs</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Game Design / Product</strong> &middot; economy, difficulty, content</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>LiveOps</strong> &middot; event and offer calendar</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>UA / Marketing</strong> &middot; which countries and channels players come from</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Finance</strong> &middot; currency, store reports, refunds</span>
+          <span class="px-3 py-1.5 bg-white border border-border text-navy text-xs rounded-full"><strong>Player Support</strong> &middot; complaints about ads and purchases</span>
+        </div>
+
+        <h3 class="font-bold text-navy text-lg mb-2">d) What I&rsquo;d do for each finding</h3>
+        <p class="text-slate leading-relaxed mb-4">Two rules decide the order. First, fix what is broken before tuning anything: a technical or payment problem loses money every hour it stays. Second, the drop can have more than one cause, so I&rsquo;d estimate how much of the 10% each finding explains and start with the biggest.</p>
+        <div class="overflow-x-auto bg-white rounded-xl shadow-sm">
+          <table class="prose-table">
+            <thead><tr><th>Finding</th><th>Action</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td class="font-semibold">Data error</td><td>Fix reporting, recompute the period, add an alert</td><td>Nothing changed in the game; the alert catches it next time</td></tr>
+              <tr><td class="font-semibold">Seasonal ad prices (H1)</td><td>No change to the game. Update the forecast, review ad price floors, and raise the number of rewarded ads watched, for example with the random-reward event in <a href="#q1b" class="text-coral font-semibold hover:underline">Q1b</a></td><td>The market can&rsquo;t be fixed from inside the game, but more ads per player can offset cheaper ads</td></tr>
+              <tr><td class="font-semibold">Technical ad problem (H2)</td><td>Roll back or hotfix; escalate with the ad network; add an alert for ads failing to load</td><td>Broken, so it comes first; every day costs revenue</td></tr>
+              <tr><td class="font-semibold">Ad frequency (H3)</td><td>End the test or undo the change; choose the version from the test&rsquo;s revenue and retention results</td><td>Fewer ads can be a fair trade if it keeps players longer; the test shows whether it does</td></tr>
+              <tr><td class="font-semibold">Event calendar (H4)</td><td>Fill the gap, fix the broken offer, plan the next event</td><td>The players are still there; they just have nothing to buy</td></tr>
+              <tr><td class="font-semibold">Player mix (H5)</td><td>Nothing to fix in the game. Align with UA on countries and channels, and track revenue per player with the mix held constant</td><td>Players aren&rsquo;t spending less; there are more of the lower-paying ones</td></tr>
+              <tr><td class="font-semibold">Economy or difficulty (H6)</td><td>Undo or rebalance rewards and difficulty; confirm with an A/B test</td><td>The test shows whether a fix restores revenue without hurting retention</td></tr>
+              <tr><td class="font-semibold">Last level reached (H7)</td><td>Prioritize new levels; add a repeatable event for players at the end</td><td>Top spenders who run out of levels are the next to leave</td></tr>
+              <tr><td class="font-semibold">Payment problem (H8)</td><td>Urgent fix, contact the store, compensate affected players</td><td>Players are trying to pay and can&rsquo;t; it&rsquo;s the most urgent case</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Bottom Next / Prev Navigation -->
+      <section class="pt-10 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-6 fade-up">
+        <a href="case-study-4.html" class="text-sm font-semibold text-slate hover:text-navy transition-colors inline-flex items-center gap-2">
+          &larr; Previous: Growth Case: LTV, Breakeven &amp; Ad Creatives
+        </a>
+        <a href="index.html#work" class="game-tile px-6 py-3 text-sm font-semibold text-coral hover:text-navy transition-colors inline-flex items-center gap-2">
+          Back to Featured Work &uarr;
+        </a>
+      </section>
+
+    </div>
+    </div>
+  </article>
+
+  <!-- CTA -->
+  <section class="pb-20">
+    <div class="max-w-3xl mx-auto px-6 text-center fade-up">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Interested in working together?</h2>
+      <p class="mt-4 text-slate">I&rsquo;m looking for PM internship opportunities where I can learn fast and contribute from day one.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="mailto:ekinciiezgi02@gmail.com" class="game-tile pink inline-flex items-center gap-2.5 px-6 py-3.5 font-semibold text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-border py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate font-mono">Designed by Ezgi Ekinci</p>
+      <a href="#" class="text-xs text-slate hover:text-navy transition-colors font-mono">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const navLogo = document.getElementById('nav-logo');
+    const heroSection = document.querySelector('section');
+    window.addEventListener('scroll', () => {
+      const heroBottom = heroSection ? heroSection.offsetTop + heroSection.offsetHeight : 300;
+      if (window.scrollY > heroBottom - 80) {
+        navbar.classList.remove('nav-dark');
+        navbar.classList.add('bg-cream/90', 'nav-blur', 'shadow-sm');
+        navLogo.classList.add('logo-collapsed');
+      } else {
+        navbar.classList.add('nav-dark');
+        navbar.classList.remove('bg-cream/90', 'nav-blur', 'shadow-sm');
+        if (window.scrollY > 40) {
+          navLogo.classList.add('logo-collapsed');
+        } else {
+          navLogo.classList.remove('logo-collapsed');
+        }
+      }
+    });
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      bar1.classList.toggle('rotate-45');
+      bar1.classList.toggle('translate-y-2');
+      bar2.classList.toggle('opacity-0');
+      bar3.classList.toggle('-rotate-45');
+      bar3.classList.toggle('-translate-y-2');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        bar1.classList.remove('rotate-45', 'translate-y-2');
+        bar2.classList.remove('opacity-0');
+        bar3.classList.remove('-rotate-45', '-translate-y-2');
+      });
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  
+    // chart tooltips
+    (() => {
+      const tip = document.createElement('div');
+      tip.style.cssText = 'position:fixed;z-index:60;pointer-events:none;background:#1A0A2E;color:#fff;font:11px/1.4 Inter,sans-serif;padding:6px 9px;border-radius:8px;max-width:240px;opacity:0;transition:opacity .12s';
+      document.body.appendChild(tip);
+      const show = (el, x, y) => { tip.innerHTML = el.dataset.tip; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(Math.max(8, x - w / 2), innerWidth - w - 8) + 'px'; tip.style.top = (y - tip.offsetHeight - 12) + 'px'; };
+      document.querySelectorAll('[data-tip]').forEach(el => {
+        el.addEventListener('mousemove', e => show(el, e.clientX, e.clientY));
+        el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); show(el, r.left + r.width / 2, r.top); });
+        ['mouseleave', 'blur'].forEach(ev => el.addEventListener(ev, () => { tip.style.opacity = 0; }));
+      });
+    })();
+  
+    // Contents: highlight the section being read
+    (() => {
+      const targets = [...document.querySelectorAll('.toc-target')];
+      const links = [...document.querySelectorAll('.toc-link, .toc-chip')];
+      const strip = document.querySelector('.toc-strip-inner');
+      let current = null;
+      const update = () => {
+        const line = window.innerWidth >= 1320 ? 140 : 180;
+        let id = null;
+        targets.forEach(t => { if (t.getBoundingClientRect().top <= line) id = t.id; });
+        if (id === current) return;
+        current = id;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + id;
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on && a.classList.contains('toc-chip') && strip) strip.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+        });
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      // Jump to a section; re-align if images loading on the way shift the page
+      links.forEach(a => a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        history.replaceState(null, '', a.getAttribute('href'));
+        const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const go = smooth => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: smooth ? 'smooth' : 'auto' });
+        go(true);
+        let tries = 0;
+        const check = setInterval(() => {
+          const off = Math.abs(target.getBoundingClientRect().top - offset);
+          if (off > 4) go(off < 1500);
+          if (++tries >= 8 || off <= 4) clearInterval(check);
+        }, 450);
+      }));
+    })();
+
+    // Bars grow when they scroll into view
+    (() => {
+      const sets = document.querySelectorAll('.bar-set');
+      if (!('IntersectionObserver' in window)) { sets.forEach(s => s.classList.add('bars-in')); return; }
+      const io = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('bars-in'); io.unobserve(e.target); }
+      }), { threshold: 0.35 });
+      sets.forEach(s => io.observe(s));
+    })();
+  </script>
+</body>
+</html>
