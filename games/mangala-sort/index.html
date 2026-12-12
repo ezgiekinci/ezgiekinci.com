@@ -89,6 +89,9 @@ img{-webkit-user-drag:none;user-select:none}
 .cork{position:absolute;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(40,20,0,.45))}
   box-shadow:0 2px 0 #6e3f14,inset 0 2px 0 rgba(255,255,255,.35)}
 .cork.pop{animation:cork .4s cubic-bezier(.2,1.8,.4,1)}
+/* a finished flask's stopper drops in once the pour is over: tilted, lands, squashes, settles */
+.cork.fcork.seating{animation:seatCork .53s both;transform-origin:50% 100%}
+@keyframes seatCork{0%{opacity:0;transform:translate(-42%,-110%) rotate(12deg)}22%{opacity:1;transform:translate(-46%,-80%) rotate(6deg)}58%{transform:translate(-50%,2%) scale(1.07,.9)}78%{transform:translate(-50%,-6%) scale(.98,1.03)}100%{transform:translateX(-50%)}}
 @keyframes cork{from{transform:translate(-50%,-26px) scale(.5);opacity:0}}
 .tube.empty-src .body,.tube.empty-src .glass,.tube.empty-src .tticks{opacity:.35}
 .slot.shake{animation:nope .3s}
@@ -654,6 +657,7 @@ function makeFlask(i, color){
   return d;
 }
 function onBoard(c, s){ let n = 0; for (const x of s) if (x) for (const y of x) if (y === c) n++; return n; }
+// quiet = true: no animation (build) · quiet = "pouring": a flask that fills mid-pour gets its stopper after the pour
 function drawFlasks(extra, base = st, quiet = false){
   let lidChange = false;
   L.slots.forEach((s, i) => {
@@ -665,10 +669,12 @@ function drawFlasks(extra, base = st, quiet = false){
     if (s.gate != null) return;
     let ck = d.querySelector(".fcork");
     if (done && !ck){
+      if (quiet === "pouring"){ d._seatPending = true; return; }
+      const seat = !quiet || d._seatPending; d._seatPending = false;
       ck = el("div", "cork fcork", d); ck.innerHTML = `<img src="${SPR.cork}" alt="">`;
       ck.style.cssText = `left:${d._cx}px;top:${d._lipTop - 68 * d._k}px;width:${153 * d._k}px`;
-      if (!quiet){ ck.classList.add("pop"); setTimeout(() => SFX.cork(), 120); }
-    } else if (!done && ck) ck.remove();
+      if (seat){ ck.classList.add("seating"); const tok = token; setTimeout(() => { if (tok === token && ck.isConnected) SFX.cork(); }, 300 / SPD); }
+    } else if (!done){ d._seatPending = false; if (ck) ck.remove(); }
   });
   if (lidChange) drawLids(!quiet);
 }
@@ -860,7 +866,7 @@ async function pour(i){
         if (s.melt){ ice[s.pos] = s.iceLeft; drawIce(s.pos, true); }
       }
       else {
-        captured[s.c] = (captured[s.c] || 0) + 1; drawFlasks(captured);  // st still holds the pre-move board
+        captured[s.c] = (captured[s.c] || 0) + 1; drawFlasks(captured, st, "pouring");  // st still holds the pre-move board
         const f = slotEls[s.pos]; f.classList.remove("bump"); void f.offsetWidth; f.classList.add("bump"); buzz(12);
         const tot = totals[s.c] || 1, got = tot - onBoard(s.c, st) + captured[s.c];
         SFX.fill(got / tot);
