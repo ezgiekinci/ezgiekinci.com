@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mangala Sort &amp; Stack Kitchen | Ezgi Ekinci</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text x='2' y='24' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%231A0A2E'>EE</text><text x='22' y='24' font-family='system-ui,sans-serif' font-weight='800' font-size='22' fill='%23FF4D8D'>.</text></svg>">
+  <meta name="description" content="Two playable puzzle games by Ezgi Ekinci: Mangala Sort and Stack Kitchen.">
+  <meta property="og:title" content="Mangala Sort &amp; Stack Kitchen | Ezgi Ekinci">
+  <meta property="og:description" content="Two playable puzzle games: Mangala Sort and Stack Kitchen.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F0E6FF',
+            navy: '#1A0A2E',
+            'navy-light': '#2D1B4E',
+            slate: '#7C6F9B',
+            coral: '#FF4D8D',
+            'coral-dark': '#CC3D71',
+            lavender: '#D4B8FF',
+            sage: '#4DC9F6',
+            gold: '#FFD23F',
+            border: '#D4B8FF',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .nav-blur { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    .logo-collapse { display: inline-block; max-width: 200px; opacity: 1; overflow: hidden; vertical-align: bottom; transition: max-width 0.45s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; }
+    .logo-collapsed .logo-collapse { max-width: 0; opacity: 0; }
+    .nav-link { color: #7C6F9B; transition: color 0.5s; }
+    .nav-link:hover { color: #1A0A2E; }
+    .nav-link-active { color: #1A0A2E; }
+    .nav-logo-text { color: #1A0A2E; transition: color 0.5s; }
+    .nav-dot { transition: color 0.5s; }
+    .menu-bar { transition: background-color 0.5s; }
+    .nav-dark .nav-link { color: rgba(255,255,255,0.7); }
+    .nav-dark .nav-link:hover { color: #fff; }
+    .nav-dark .nav-link-active { color: #fff; }
+    .nav-dark .nav-logo-text { color: #fff; }
+    .nav-dark .nav-dot { color: #FF4D8D; }
+    .nav-dark .menu-bar { background-color: #fff; }
+    .accent-line { width: 48px; height: 3px; background: linear-gradient(90deg, #FF4D8D, #FFD23F); border-radius: 2px; }
+    .game-tile {
+      background: white;
+      border: 3px solid #D4B8FF;
+      border-radius: 1.25rem;
+      box-shadow: 0 6px 0 rgba(212,184,255,0.4);
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .game-tile:hover { transform: translateY(-4px); box-shadow: 0 8px 0 rgba(212,184,255,0.4), 0 0 24px rgba(255,77,141,0.12); }
+    .game-tile.pink { background: #FF4D8D; color: white; border-color: #CC3D71; box-shadow: 0 6px 0 rgba(204,61,113,0.5); }
+    .prose-table { width: 100%; border-collapse: collapse; }
+    .prose-table th, .prose-table td { padding: 0.625rem 0.875rem; text-align: left; border-bottom: 1px solid #D4B8FF; font-size: 0.8125rem; vertical-align: top; }
+    .prose-table th { font-weight: 600; background: #F0E6FF; color: #1A0A2E; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .prose-table tr:hover td { background: #F0E6FF; }
+    .insight-card { border-left: 3px solid #FF4D8D; }
+    .stat-number { font-variant-numeric: tabular-nums; }
+    .shot img { border-radius: 0.75rem; width: 100%; max-height: 420px; object-fit: cover; object-position: top; background: #1A0A2E; }
+    .shot figcaption { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.45; color: #7C6F9B; margin-top: 0.625rem; }
+    .step { min-width: 0; }
+    .tree-line { width: 2px; background: #D4B8FF; margin: 0 auto; }
+
+    /* Contents rail + strip */
+    .toc-target { scroll-margin-top: 128px; }
+    .case-layout { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+    .toc-rail { display: none; }
+    .toc-strip { position: sticky; top: 73px; z-index: 40; background: rgba(240,230,255,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #D4B8FF; }
+    .toc-strip-inner { max-width: 64rem; margin: 0 auto; padding: 10px 1.5rem; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+    .toc-strip-inner::-webkit-scrollbar { display: none; }
+    .toc-chip { flex: none; font: 500 12px/1 'JetBrains Mono', monospace; color: #1A0A2E; background: #fff; border: 1px solid #D4B8FF; border-radius: 999px; padding: 8px 12px; transition: background .2s, color .2s; }
+    .toc-chip[aria-current] { background: #1A0A2E; color: #fff; border-color: #1A0A2E; }
+    @media (min-width: 1320px) {
+      .toc-target { scroll-margin-top: 96px; }
+      .toc-strip { display: none; }
+      .case-layout { max-width: 1300px; display: grid; grid-template-columns: 216px minmax(0, 976px); gap: 48px; justify-content: center; }
+      .toc-rail { display: block; }
+      .toc-rail nav { position: sticky; top: 100px; }
+    }
+    .toc-title { font: 500 11px/1.6 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #1A0A2E; margin-bottom: 14px; }
+    .toc-group { padding: 14px 0 10px; border-top: 1px solid #D4B8FF; }
+    .toc-group-first { border-top: 0; padding-top: 0; }
+    .toc-group-title { font: 500 10.5px/1.6 'JetBrains Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: #7C6F9B; margin-bottom: 6px; }
+    .toc-link { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 2px 0; border-radius: 10px; font-size: 14px; color: #1A0A2E; transition: background .2s, transform .2s, color .2s; }
+    .toc-link:hover { background: rgba(212,184,255,0.3); transform: translateX(3px); }
+    .toc-code { display: inline-grid; place-items: center; min-width: 36px; padding: 3px 6px; border-radius: 6px; background: rgba(255,77,141,0.1); color: #FF4D8D; font: 600 11px/1.4 'JetBrains Mono', monospace; }
+    .toc-link[aria-current] { background: #1A0A2E; color: #fff; font-weight: 600; box-shadow: inset 4px 0 #FF4D8D; }
+    .toc-link[aria-current]::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FF4D8D; margin-left: auto; }
+    .toc-link[aria-current] .toc-code { background: #FF4D8D; color: #fff; }
+
+    /* Animated chart bars */
+    .bar-set .bar-value { transition: opacity .4s ease; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bar-fill { transform-origin: left; transform: scaleX(0); transition: transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+      .bar-set:not(.bars-in) .bar-value { opacity: 0; }
+      .bar-set.bars-in .bar-fill { transform: scaleX(1); }
+      .bar-set.bars-in .bar-value { transition-delay: calc(var(--d, 0ms) + 600ms); }
+    }
+    .play-cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; border-radius: 0.875rem; display: block; }
+  </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-dark">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+      <a href="index.html" id="nav-logo" class="text-lg font-extrabold tracking-tight whitespace-nowrap nav-logo-text transition-colors duration-500">E<span class="logo-collapse">zgi</span>E<span class="logo-collapse">kinci</span><span class="nav-dot text-coral transition-colors duration-500">.</span></a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html#about" class="text-sm nav-link transition-colors duration-500">About</a>
+        <a href="index.html#work" class="text-sm nav-link-active font-semibold transition-colors duration-500">Work</a>
+        <a href="index.html#contact" class="text-sm nav-link transition-colors duration-500">Contact</a>
+      </div>
+      <button id="menu-btn" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar1"></span>
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar2"></span>
+        <span class="block w-6 h-0.5 menu-bar bg-navy transition-all duration-300" id="bar3"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 nav-blur border-t border-border">
+      <div class="px-6 py-6 flex flex-col gap-5">
+        <a href="index.html#about" class="text-sm text-slate hover:text-navy transition-colors">About</a>
+        <a href="index.html#work" class="text-sm text-navy font-semibold">Work</a>
+        <a href="index.html#contact" class="text-sm text-slate hover:text-navy transition-colors">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-32 pb-20 md:pt-40 md:pb-28 bg-navy text-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-coral/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-6 relative">
+      <a href="index.html" class="inline-flex items-center gap-2 text-sm text-white/50 hover:text-white transition-colors mb-10 fade-up">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        Back to Home
+      </a>
+      <div class="flex items-center gap-3 mb-6 fade-up">
+        <div class="w-12 h-0.5 bg-gold rounded"></div>
+        <span class="text-sm font-mono text-gold font-medium">Fugo Games &middot; Product Specialist Case</span>
+      </div>
+      <h1 class="text-3xl md:text-5xl font-extrabold leading-[1.1] tracking-tight fade-up">
+        Mangala Sort &amp; Stack Kitchen: Two Puzzle Games
+      </h1>
+    </div>
+  </section>
+
+  <!-- Article (text coming soon) -->
+  <article id="post" class="pt-16 pb-4">
+    <div class="max-w-5xl mx-auto px-6">
+      <!-- POST BODY: the article text goes here -->
+    </div>
+  </article>
+
+  <!-- Play the games -->
+  <section id="play" class="pt-4 pb-20">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="flex items-center gap-3 mb-4 fade-up">
+        <div class="accent-line"></div>
+        <span class="text-sm font-mono text-coral font-medium uppercase tracking-wider">Play</span>
+      </div>
+      <h2 class="text-2xl md:text-3xl font-extrabold leading-tight fade-up">Play the Games</h2>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="games/mangala-sort/index.html" class="game-tile block p-4 md:p-5 group fade-up">
+          <img src="games/mangala-sort/cover.webp" alt="Mangala Sort" class="play-cover">
+          <div class="mt-4 flex items-center justify-between gap-4 px-1">
+            <h3 class="text-lg md:text-xl font-extrabold text-navy group-hover:text-coral transition-colors">Mangala Sort</h3>
+            <span class="game-tile pink inline-flex items-center px-4 py-2 text-sm font-semibold">Play &rarr;</span>
+          </div>
+        </a>
+        <a href="games/stack-kitchen/index.html" class="game-tile block p-4 md:p-5 group fade-up">
+          <img src="games/stack-kitchen/cover.webp" alt="Stack Kitchen" class="play-cover">
+          <div class="mt-4 flex items-center justify-between gap-4 px-1">
+            <h3 class="text-lg md:text-xl font-extrabold text-navy group-hover:text-coral transition-colors">Stack Kitchen</h3>
+            <span class="game-tile pink inline-flex items-center px-4 py-2 text-sm font-semibold">Play &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pb-20">
+    <div class="max-w-3xl mx-auto px-6 text-center fade-up">
+      <h2 class="text-2xl md:text-3xl font-extrabold">Interested in working together?</h2>
+      <p class="mt-4 text-slate">I&rsquo;m looking for PM internship opportunities where I can learn fast and contribute from day one.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="mailto:ekinciiezgi02@gmail.com" class="game-tile pink inline-flex items-center gap-2.5 px-6 py-3.5 font-semibold text-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>Get in Touch</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-border py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-slate font-mono">Designed by Ezgi Ekinci</p>
+      <a href="#" class="text-xs text-slate hover:text-navy transition-colors font-mono">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const navLogo = document.getElementById('nav-logo');
+    const heroSection = document.querySelector('section');
+    window.addEventListener('scroll', () => {
+      const heroBottom = heroSection ? heroSection.offsetTop + heroSection.offsetHeight : 300;
+      if (window.scrollY > heroBottom - 80) {
+        navbar.classList.remove('nav-dark');
+        navbar.classList.add('bg-cream/90', 'nav-blur', 'shadow-sm');
+        navLogo.classList.add('logo-collapsed');
+      } else {
+        navbar.classList.add('nav-dark');
+        navbar.classList.remove('bg-cream/90', 'nav-blur', 'shadow-sm');
+        if (window.scrollY > 40) {
+          navLogo.classList.add('logo-collapsed');
+        } else {
+          navLogo.classList.remove('logo-collapsed');
+        }
+      }
+    });
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      bar1.classList.toggle('rotate-45');
+      bar1.classList.toggle('translate-y-2');
+      bar2.classList.toggle('opacity-0');
+      bar3.classList.toggle('-rotate-45');
+      bar3.classList.toggle('-translate-y-2');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        bar1.classList.remove('rotate-45', 'translate-y-2');
+        bar2.classList.remove('opacity-0');
+        bar3.classList.remove('-rotate-45', '-translate-y-2');
+      });
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' }); // long sections on phones never reach a 10% ratio
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
