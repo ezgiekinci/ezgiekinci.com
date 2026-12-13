@@ -291,6 +291,9 @@
         <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
           <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Rhythm from Yarn Loop.</strong> In both games, the difficulty rhythm I wanted the AI to follow was the one in Yarn Loop, together with the way it introduces boosters and new features. I based the rhythm of the first 50 levels on that game.</p>
         </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">What I took from Davetech.</strong> An article I read on <a href="https://www.davetech.co.uk/difficultycurves" target="_blank" rel="noopener" class="text-coral font-semibold underline underline-offset-2 hover:text-navy">Davetech</a> also shaped my difficulty curve. The points I found most important there, and applied to my own curve, were not to raise difficulty in a straight line and to avoid extreme jumps. A jump like an overly easy level right after a very hard one can put players off the game.</p>
+        </div>
         <div class="flex flex-wrap gap-8 md:gap-14 mb-6">
           <div><p class="text-3xl font-extrabold text-coral stat-number">50 / 50</p><p class="text-xs text-slate font-mono mt-1">Levels verified solvable</p></div>
           <div><p class="text-3xl font-extrabold text-navy stat-number">3 &times; 2,000</p><p class="text-xs text-slate font-mono mt-1">Bot games per level</p></div>
@@ -318,9 +321,9 @@
             <p class="text-sm text-slate leading-relaxed">HARD levels are 23, 26, 33, 43 and 46; VERY HARD are 30 and 50. Hard levels are followed by easier breather levels (24, 27, 34, 41, 44, 47). Each level introduces at most one new thing: hidden doses at 7, ice at 11, seals at 21, lids at 31, and the boosters at 8, 12, 16 and 24.</p>
           </div>
           <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Playtests</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Two rounds of softening</h3>
-            <p class="text-sm text-slate leading-relaxed">The first curve was too tight: the first loss came very early (the greedy player won level 6 only 33% of the time, level 20 only 12%). Now levels 1&ndash;15 sit at 98&ndash;100%, levels 16&ndash;29 at 90% or more except the hard 23 and 26, and level 30 is the first real wall, with zero spare moves. From 31 on, normal levels sit around 45&ndash;70% and hard ones around 30&ndash;40%; the final level is at 27%.</p>
+            <span class="text-xs font-mono text-coral font-medium">Tuning</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Three rounds of tuning</h3>
+            <p class="text-sm text-slate leading-relaxed">The first curve was too tight: the first loss came very early (the greedy player won level 6 only 33% of the time, level 20 only 12%), so after playtests the move limits were raised twice. The chart then showed level 30 at 2%, a spike cut off from the levels around it. The third round reshaped the curve as a sawtooth: each mechanic gets its own tooth (teach, ramp up, relax), the overall trend still rises, and extreme jumps are smoothed out. Levels 1&ndash;27 stayed at 80% or more; 28&ndash;30 now climb 74%, 62%, 42%; hard levels from 31 on sit around 40&ndash;60% and breathers around 80&ndash;96%. The greedy player no longer drops below 40% on any level.</p>
           </div>
           <div class="game-tile p-6">
             <span class="text-xs font-mono text-coral font-medium">Checks</span>
@@ -399,24 +402,14 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
           <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Shapes</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Every level starts from a hand-drawn shape</h3>
-            <p class="text-sm text-slate leading-relaxed">A heart, a cat, a fish, a star&hellip; with tiles stacked in layers offset by half a tile. Bigger levels stack layers straight on top of each other like a mahjong tower, up to 84 tiles.</p>
-          </div>
-          <div class="game-tile p-6">
             <span class="text-xs font-mono text-coral font-medium">Guarantee</span>
             <h3 class="font-bold text-navy text-lg mt-1 mb-2">Solvable by construction</h3>
-            <p class="text-sm text-slate leading-relaxed">The generator first picks a valid order to clear the board, taking only an uncovered tile (or tied pair) at each step, then deals the ingredients along that order and replays the real rules on it. Because that plan is itself a solution, every level is guaranteed to be solvable.</p>
+            <p class="text-sm text-slate leading-relaxed">The algorithm behind each level works like building a maze by first drawing the way out and then putting the walls up around it. First the tile layout is made, then a possible winning path that clears those tiles is worked out, and the ingredients are placed in that order. That way every level has at least one solution.</p>
           </div>
           <div class="game-tile p-6">
             <span class="text-xs font-mono text-coral font-medium">Measure</span>
             <h3 class="font-bold text-navy text-lg mt-1 mb-2">A simulated player without boosters</h3>
-            <p class="text-sm text-slate leading-relaxed">It completes pairs on the rack first, then takes the ingredient it sees most, and never looks under tiles. It plays each level 150 times.</p>
-          </div>
-          <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Tuning</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Automatic tuning</h3>
-            <p class="text-sm text-slate leading-relaxed">If a level&rsquo;s win rate lands too far from its target, it is regenerated with easier or harder settings: how many orders are open at once, how much ice, how many tied pairs. The closest attempt is kept.</p>
+            <p class="text-sm text-slate leading-relaxed">It completes pairs on the rack first, then takes the ingredient it sees most, and never looks under tiles. The bot in the simulation faces the same things a real player faces in the game. It plays each level 150 times.</p>
           </div>
         </div>
         <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
@@ -600,7 +593,7 @@
 
     // Difficulty charts
     (() => {
-      const DATA = { 'chart-mangala': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,100,"normal"],[5,100,"normal"],[6,100,"normal"],[7,100,"normal"],[8,100,"normal"],[9,100,"normal"],[10,100,"normal"],[11,100,"normal"],[12,99,"normal"],[13,100,"normal"],[14,100,"normal"],[15,99,"normal"],[16,96,"normal"],[17,96,"normal"],[18,93,"normal"],[19,98,"normal"],[20,95,"normal"],[21,100,"normal"],[22,90,"normal"],[23,80,"hard"],[24,93,"normal"],[25,90,"normal"],[26,87,"hard"],[27,96,"normal"],[28,95,"normal"],[29,100,"normal"],[30,2,"veryhard"],[31,68,"normal"],[32,66,"normal"],[33,35,"hard"],[34,85,"normal"],[35,70,"normal"],[36,50,"normal"],[37,65,"normal"],[38,63,"normal"],[39,65,"normal"],[40,46,"normal"],[41,80,"normal"],[42,59,"normal"],[43,28,"hard"],[44,96,"normal"],[45,61,"normal"],[46,40,"hard"],[47,90,"normal"],[48,56,"normal"],[49,61,"normal"],[50,27,"veryhard"]], 'chart-kitchen': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,97,"normal"],[5,72,"normal"],[6,91,"normal"],[7,74,"normal"],[8,69,"normal"],[9,69,"normal"],[10,59,"normal"],[11,100,"normal"],[12,77,"normal"],[13,57,"normal"],[14,96,"normal"],[15,59,"normal"],[16,54,"normal"],[17,47,"normal"],[18,47,"normal"],[19,88,"normal"],[20,47,"normal"],[21,91,"normal"],[22,47,"normal"],[23,31,"hard"],[24,93,"normal"],[25,41,"normal"],[26,27,"hard"],[27,95,"normal"],[28,39,"normal"],[29,34,"normal"],[30,13,"veryhard"],[31,98,"normal"],[32,51,"normal"],[33,28,"hard"],[34,92,"normal"],[35,42,"normal"],[36,40,"normal"],[37,36,"normal"],[38,37,"normal"],[39,78,"normal"],[40,35,"normal"],[41,81,"normal"],[42,35,"normal"],[43,19,"hard"],[44,87,"normal"],[45,33,"normal"],[46,18,"hard"],[47,80,"normal"],[48,29,"normal"],[49,31,"normal"],[50,13,"veryhard"]] };
+      const DATA = { 'chart-mangala': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,100,"normal"],[5,100,"normal"],[6,100,"normal"],[7,100,"normal"],[8,100,"normal"],[9,100,"normal"],[10,100,"normal"],[11,100,"normal"],[12,99,"normal"],[13,100,"normal"],[14,100,"normal"],[15,99,"normal"],[16,96,"normal"],[17,96,"normal"],[18,93,"normal"],[19,98,"normal"],[20,95,"normal"],[21,100,"normal"],[22,90,"normal"],[23,80,"hard"],[24,93,"normal"],[25,90,"normal"],[26,87,"hard"],[27,96,"normal"],[28,74,"normal"],[29,62,"normal"],[30,42,"veryhard"],[31,81,"normal"],[32,88,"normal"],[33,50,"hard"],[34,90,"normal"],[35,71,"normal"],[36,68,"normal"],[37,69,"normal"],[38,62,"normal"],[39,67,"normal"],[40,44,"normal"],[41,80,"normal"],[42,74,"normal"],[43,62,"hard"],[44,96,"normal"],[45,62,"normal"],[46,42,"hard"],[47,92,"normal"],[48,61,"normal"],[49,50,"normal"],[50,42,"veryhard"]], 'chart-kitchen': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,97,"normal"],[5,72,"normal"],[6,91,"normal"],[7,74,"normal"],[8,69,"normal"],[9,69,"normal"],[10,59,"normal"],[11,100,"normal"],[12,77,"normal"],[13,57,"normal"],[14,96,"normal"],[15,59,"normal"],[16,54,"normal"],[17,47,"normal"],[18,47,"normal"],[19,88,"normal"],[20,47,"normal"],[21,91,"normal"],[22,47,"normal"],[23,31,"hard"],[24,93,"normal"],[25,41,"normal"],[26,27,"hard"],[27,95,"normal"],[28,39,"normal"],[29,34,"normal"],[30,13,"veryhard"],[31,98,"normal"],[32,51,"normal"],[33,28,"hard"],[34,92,"normal"],[35,42,"normal"],[36,40,"normal"],[37,36,"normal"],[38,37,"normal"],[39,78,"normal"],[40,35,"normal"],[41,81,"normal"],[42,35,"normal"],[43,19,"hard"],[44,87,"normal"],[45,33,"normal"],[46,18,"hard"],[47,80,"normal"],[48,29,"normal"],[49,31,"normal"],[50,13,"veryhard"]] };
       const COL = { normal: '#B9A6F2', hard: '#FF4D8D', veryhard: '#3B1466' };
       const NAME = { normal: 'Normal', hard: 'Hard', veryhard: 'Very hard' };
       const tip = document.createElement('div'); tip.className = 'chart-tip'; document.body.appendChild(tip);
