@@ -247,7 +247,7 @@
           <h2 class="text-2xl font-extrabold text-navy">Sort Games, Done Differently</h2>
         </div>
         <p class="text-slate leading-relaxed mb-3">I&rsquo;ve played a lot of sort games before: for example Pixel Flow and its spin-offs, Magic Sort, Tidy Room, Sort Streak, Hexa Sort and more.</p>
-        <div class="flex flex-wrap gap-2 mb-6"><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Pixel Flow</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Magic Sort</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Tidy Room</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Sort Streak</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Hexa Sort</span></div>
+        <div class="flex flex-wrap gap-2 mb-6"><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Buss Traffic Fever!</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Colony Flow</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Knit out</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Cube Land</span><span class="px-3 py-1 bg-lavender/20 text-navy text-xs font-mono rounded-full">Yarn Loop</span></div>
         <p class="text-slate leading-relaxed mb-5">What I like most about sort games is that they are usually built on strategy. Of course, the player&rsquo;s own strategy isn&rsquo;t enough on its own in later levels; you also have to react to situations you can&rsquo;t see coming. Still, I think sort is one of the genres where you use strategy the most.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
           <div class="game-tile p-6">
@@ -278,7 +278,7 @@
           </figure>
           <figure class="game-tile p-3">
             <div class="shot-frame"><img src="assets/img/fugo/potion-code-drawn-art.webp" alt="" loading="lazy"></div>
-            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Code-drawn bottles. They never matched the reference art, so the final game uses the reference illustrations themselves.</figcaption>
+            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Code-drawn bottles. They never matched the reference art at first.</figcaption>
           </figure>
         </div>
       </section>
@@ -289,10 +289,13 @@
           <h2 class="text-2xl font-extrabold text-navy">How the Levels Were Built</h2>
         </div>
         <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
-          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Rhythm from Yarn Loop.</strong> In both games, the difficulty rhythm I wanted the AI to follow was the one in Yarn Loop, together with the way it introduces boosters and new features. I based the rhythm of the first 50 levels on that game.</p>
+          <p class="text-sm text-slate leading-relaxed">Because Mangala Sort&rsquo;s mechanics are harder to understand, I kept its difficulty curve easier than Stack Kitchen&rsquo;s and made the levels more beatable, so players can warm up to the game and get to understand the mechanics.</p>
         </div>
         <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
-          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">What I took from Davetech.</strong> An article I read on <a href="https://www.davetech.co.uk/difficultycurves" target="_blank" rel="noopener" class="text-coral font-semibold underline underline-offset-2 hover:text-navy">Davetech</a> also shaped my difficulty curve. The points I found most important there, and applied to my own curve, were not to raise difficulty in a straight line and to avoid extreme jumps. A jump like an overly easy level right after a very hard one can put players off the game.</p>
+          <p class="text-sm text-slate leading-relaxed">In both games, the difficulty rhythm I wanted the AI to follow was the one in Yarn Loop, together with the way it introduces boosters and new features. I based the rhythm of the first 50 levels on that game.</p>
+        </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed">An article I read on <a href="https://www.davetech.co.uk/difficultycurves" target="_blank" rel="noopener" class="text-coral font-semibold underline underline-offset-2 hover:text-navy">Davetech</a> also shaped my difficulty curve. The points I found most important there, and applied to my own curve, were not to raise difficulty in a straight line and to avoid extreme jumps. A jump like an overly easy level right after a very hard one can put players off the game.</p>
         </div>
         <div class="flex flex-wrap gap-8 md:gap-14 mb-6">
           <div><p class="text-3xl font-extrabold text-coral stat-number">50 / 50</p><p class="text-xs text-slate font-mono mt-1">Levels verified solvable</p></div>
@@ -303,32 +306,12 @@
           <div class="game-tile p-6">
             <span class="text-xs font-mono text-coral font-medium">Generation</span>
             <h3 class="font-bold text-navy text-lg mt-1 mb-2">Every level is generated and checked by a solver</h3>
-            <p class="text-sm text-slate leading-relaxed">A breadth-first solver maps every position reachable within the move limit. From that it knows the shortest solution, how many positions a level has, and the exact chance that a given kind of player wins.</p>
+            <p class="text-sm text-slate leading-relaxed">A solver maps every position reachable within the move limit. From that it knows the shortest solution, how many positions a level has, and the exact chance that a given kind of player wins.</p>
           </div>
           <div class="game-tile p-6">
             <span class="text-xs font-mono text-coral font-medium">Measure</span>
             <h3 class="font-bold text-navy text-lg mt-1 mb-2">The greedy player</h3>
             <p class="text-sm text-slate leading-relaxed">The main difficulty measure is the win rate of a &ldquo;greedy&rdquo; player who always taps the tube that collects the most doses right now, which is roughly how a new player thinks. 100% means anyone who plays sensibly wins; near 0% means you have to see further ahead.</p>
-          </div>
-          <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Move limit</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Shortest solution plus a margin</h3>
-            <p class="text-sm text-slate leading-relaxed">The solver raised the margin one move at a time until the level reached its target win rate. Layouts and shortest solutions stayed the same; only the margin moved.</p>
-          </div>
-          <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Rhythm</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Hard levels, then a breather</h3>
-            <p class="text-sm text-slate leading-relaxed">HARD levels are 23, 26, 33, 43 and 46; VERY HARD are 30 and 50. Hard levels are followed by easier breather levels (24, 27, 34, 41, 44, 47). Each level introduces at most one new thing: hidden doses at 7, ice at 11, seals at 21, lids at 31, and the boosters at 8, 12, 16 and 24.</p>
-          </div>
-          <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Tuning</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Three rounds of tuning</h3>
-            <p class="text-sm text-slate leading-relaxed">The first curve was too tight: the first loss came very early (the greedy player won level 6 only 33% of the time, level 20 only 12%), so after playtests the move limits were raised twice. The chart then showed level 30 at 2%, a spike cut off from the levels around it. The third round reshaped the curve as a sawtooth: each mechanic gets its own tooth (teach, ramp up, relax), the overall trend still rises, and extreme jumps are smoothed out. Levels 1&ndash;27 stayed at 80% or more; 28&ndash;30 now climb 74%, 62%, 42%; hard levels from 31 on sit around 40&ndash;60% and breathers around 80&ndash;96%. The greedy player no longer drops below 40% on any level.</p>
-          </div>
-          <div class="game-tile p-6">
-            <span class="text-xs font-mono text-coral font-medium">Checks</span>
-            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Solver, engine and bots agree</h3>
-            <p class="text-sm text-slate leading-relaxed">All 50 levels were verified solvable, and the rules in the browser give the same result as the solver&rsquo;s engine in 1,503 test positions. Each level was also played 2,000 times by three bots (random, greedy, and a careful one that looks two moves ahead); the results stay within 2 points of the solver&rsquo;s exact numbers.</p>
           </div>
         </div>
         <div class="chart-card game-tile fade-up" id="chart-mangala">
