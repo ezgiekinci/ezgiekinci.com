@@ -204,7 +204,7 @@ img{-webkit-user-drag:none;user-select:none}
 .bst b{position:absolute;right:-5px;bottom:-4px;min-width:23px;height:23px;border-radius:12px;background:linear-gradient(180deg,#ff6b6b,#e0263f);border:2px solid #fff;font-size:12px;font-weight:900;display:grid;place-items:center;color:#fff}
 .bst:active{transform:translateY(3px)}
 #bar.busy .bst{pointer-events:none}
-.bst:disabled{filter:grayscale(.55) brightness(.75);cursor:default}
+.bst:disabled,.bst.empty{filter:grayscale(.55) brightness(.75);cursor:default}
 .bst.on{filter:drop-shadow(0 0 10px #ffe27a) drop-shadow(0 4px 0 rgba(5,15,60,.6));animation:bob .9s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .bst.locked{cursor:default}
@@ -434,6 +434,10 @@ function load(idx){
   ice = L.slots.map(s => s.ice || 0); hid = L.slots.map(s => s.hide || 0);
   used = 0; busy = false; ended = false; onPath = true; SPD = 1; fullTip = false;
   history = []; mode = null; corked = null; reverse = false; previewed = false; pendingSpot = null; clearSpot(); hold = null; restore = [];
+  // booster counts never carry over: 1 of each booster opened on an earlier level; the level that introduces one
+  // gives 2 through its intro (one for "Tap your booster!", one to keep), and a retry of it (intro already shown) gives 1
+  for (const b of BOOSTERS) if (b.name) prog.inv[b.id] = b.lv < L.id || (b.lv === L.id && claimedNow[b.id]) ? 1 : 0;
+  save();
   totals = {}; for (const s of L.slots) if (s.t === "tube") for (const c of s.stones) totals[c] = (totals[c] || 0) + 1;
   $("ov").classList.remove("on"); $("ovF").classList.remove("on"); clearSpot(); banner("");
   layout(); build(); hud(); tip(true); guide(); drawBoosters();
@@ -822,6 +826,18 @@ function pourStream(x0, y0, x1, y1, sd, c){
   svg.querySelectorAll("path").forEach(pth => { const len = pth.getTotalLength(); pth.style.strokeDasharray = len; pth.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 120 / SPD, fill: "forwards", easing: "ease-in" }); });
   return svg;
 }
+// the route of the reference build: one arc to the next pour, no stop over the slots skipped on the way
+function arcTo(w, from, to, ms, arc){
+  const kf = [], N = 14, sm = t => t * t * (3 - 2 * t);
+  for (let k = 0; k <= N; k++){ const t = k / N, u = t * (.72 + t * (1.56 - 1.28 * t));
+    kf.push({ transform: pose(from.x + (to.x - from.x) * u, from.y + (to.y - from.y) * u - arc * Math.sin(Math.PI * u), (from.r || 0) + ((to.r || 0) - (from.r || 0)) * sm(t)) }); }
+  return anim(w, kf, ms, "linear");
+}
+function markSkip(s){
+  const p = P[s.pos];
+  if (s.act === "pass" || s.act === "gate"){ const f = slotEls[s.pos]; f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); if (L.id === MARK_X_LV && s.act === "pass") chip(p.cx, p.top - 14, "✖", "x", true); }
+  if (s.act === "lock" || s.act === "corked"){ const t = slotEls[s.pos]; t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake"); }
+}
 const pose = (x, y, rot = 0) => `translate(${x - G.tw / 2}px,${y - G.th / 2}px) rotate(${rot}deg)`;
 function hoverXY(j){ const p = P[j]; return { x: p.cx, y: p.top - G.th / 2 - 8 }; }
 function screenDir(a, b, d){
@@ -839,9 +855,11 @@ async function pour(i){
   const w = makeWalker(disp[i]); disp[i] = ""; drawTube(i, ""); slotEls[i].classList.add("empty-src");
   if (revealed){ w.classList.add("reveal"); SFX.reveal(); }
   let cur = { x: P[i].cx, y: P[i].top + G.th / 2 }; w.style.transform = pose(cur.x, cur.y);
-  const h0 = hoverXY(i);
-  await anim(w, [{ transform: pose(cur.x, cur.y) }, { transform: pose(h0.x, h0.y) }], 200, "ease-out");
-  cur = { ...h0, r: 0 }; let last = i, poured = 0, lastDrop = null;
+  const h0 = { x: cur.x, y: cur.y - G.th * .47 };
+  await anim(w, [{ transform: pose(cur.x, cur.y) }, { transform: pose(h0.x, h0.y) }], 120, "ease-out");
+  cur = { ...h0, r: 0 }; let last = i, poured = 0, lastDrop = null, skipped = [];
+  // slots skipped on the way shake while the tube flies over them
+  const flyOver = ms => { skipped.forEach((q, k) => setTimeout(() => tok === token && markSkip(q), ms * (k + 1) / (skipped.length + 1) / SPD)); skipped = []; };
   const showSpeed = setTimeout(() => { if (L.id <= 3) setTip("Tap anywhere to speed up"); }, 1800);
   for (const s of plan.steps){
     if (tok !== token) return;
@@ -854,8 +872,9 @@ async function pour(i){
       const at = t => { const r = t * Math.PI / 180, ux = Math.sin(r), uy = -Math.cos(r), px = ux > 0 ? -uy : uy, py = Math.abs(ux), along = half - G.rimH * .45, side = G.tw * .4;
         return { x: lip.x - (ux * along + px * side), y: lip.y - (uy * along + py * side) }; };
       const c1 = at(t1), c2 = at(t2), cx = c2.x, cy = c2.y;
-      levelLiquid(w, t1, 200);
-      await anim(w, [{ transform: pose(cur.x, cur.y, cur.r) }, { transform: pose(c1.x, c1.y, t1) }], 200);
+      const dur = Math.min(410, 195 + Math.hypot(cur.x - c1.x, cur.y - c1.y) * .47);
+      levelLiquid(w, t1, dur); flyOver(dur);
+      await arcTo(w, cur, { x: c1.x, y: c1.y, r: t1 }, dur, G.th * .2);
       levelLiquid(w, t2, 260); anim(w, [{ transform: pose(c1.x, c1.y, t1) }, { transform: pose(c2.x, c2.y, t2) }], 260, "ease-in-out");
       const surf = s.act === "pour" ? p.bottom - (s.k + 1) * G.dh : slotEls[s.pos]._bulb.cy;
       const str = pourStream(lip.x, lip.y, p.cx, surf, sd, s.c); lastDrop = { x: lip.x, y: lip.y, c: s.c, sd };
@@ -876,17 +895,12 @@ async function pour(i){
       await wait(170);
       str.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120 / SPD, fill: "forwards" }).finished.then(() => str.remove());
       poured++;
-      levelLiquid(w, 0, 220); setTimeout(() => { if (w.isConnected && w._inv) setWalkerOrder(w, false); }, 110 / SPD);
-      await anim(w, [{ transform: pose(cx, cy, tilt) }, { transform: pose(cx - sd * G.tw * .2, cy - G.th * .4, tilt * .45), offset: .5 }, { transform: pose(h.x, h.y, 0) }], 220);
-      cur = { ...h, r: 0 };
-    } else {
-      // skipped: the tube hops over without pouring
-      const p = P[s.pos];
-      if (s.act === "pass" || s.act === "gate"){ const f = slotEls[s.pos]; f.classList.remove("nope"); void f.offsetWidth; f.classList.add("nope"); if (L.id === MARK_X_LV && s.act === "pass") chip(p.cx, p.top - 14, "✖", "x", true); }
-      if (s.act === "lock" || s.act === "corked"){ const t = slotEls[s.pos]; t.classList.remove("shake"); void t.offsetWidth; t.classList.add("shake"); }
-      await anim(w, [{ transform: pose(cur.x, cur.y, cur.r) }, { transform: pose((cur.x + h.x) / 2, Math.min(cur.y, h.y) - G.th * .35) }, { transform: pose(h.x, h.y) }], 260);
-      SFX.hop(); cur = { ...h, r: 0 };
-    }
+      // a short step back, still leaning a little, ready for the next pour
+      const back = { x: p.cx - sd * G.tw * .45, y: p.top - G.th * .73 + half, r: sd * 12.6 };
+      levelLiquid(w, back.r, 140); setTimeout(() => { if (w.isConnected && w._inv) setWalkerOrder(w, false); }, 70 / SPD);
+      await arcTo(w, { x: cx, y: cy, r: tilt }, back, 140, G.tw * .32);
+      cur = back;
+    } else skipped.push(s);   // skipped: no stop, it shakes as the tube passes
     last = s.pos;
   }
   clearTimeout(showSpeed);
@@ -894,10 +908,9 @@ async function pour(i){
     const dr = el("div", "drip"); dr.style.background = `radial-gradient(circle at 35% 35%,${shade(COLOR[lastDrop.c], 70)},${COLOR[lastDrop.c]})`;
     dr.animate([{ transform: `translate(${lastDrop.x - 2}px,${lastDrop.y}px) scale(.5)`, opacity: 1 }, { transform: `translate(${lastDrop.x - 2}px,${lastDrop.y + G.th * .35}px) scale(1)`, opacity: 0 }], { duration: 420 / SPD, easing: "ease-in" }).finished.then(() => dr.remove());
   }
-  const home = hoverXY(i);
-  levelLiquid(w, 0, 260); if (w._inv) setWalkerOrder(w, false);
-  await anim(w, [{ transform: pose(cur.x, cur.y, cur.r) }, { transform: pose(home.x, home.y) }], 260);
-  await anim(w, [{ transform: pose(home.x, home.y) }, { transform: pose(P[i].cx, P[i].top + G.th / 2) }], 160, "ease-in");
+  // straight home in one arc
+  levelLiquid(w, 0, 240); if (w._inv) setWalkerOrder(w, false); flyOver(240);
+  await arcTo(w, cur, { x: P[i].cx, y: P[i].top + G.th / 2, r: 0 }, 240, G.th * .42);
   w.remove(); slotEls[i].classList.remove("empty-src");
   if (tok !== token) return;
   st = plan.state; ice = plan.ice; used++; SPD = 1; busy = false;
@@ -1000,7 +1013,6 @@ function drawBoosters(){
     BOOSTERS.forEach(b => {
       const btn = el("button", "bst", bar); btn.dataset.id = b.id;
       if (!unlockedB(b)){ btn.classList.add("locked"); btn.innerHTML = `<img src="${ART.lockcoin}" alt="">` + LOCK + `<i class="toon gold">${b.name ? "Lv" + b.lv : (L.id >= b.lv ? "Soon" : "Lv" + b.lv)}</i>`; return; }
-      if (prog.inv[b.id] == null){ prog.inv[b.id] = 3; save(); }   // unlocked without its intro (e.g. jumping levels): start with 3
       btn.innerHTML = coin(b.id) + "<b></b>";
       btn.onclick = () => pressBooster(b);
     });
@@ -1011,13 +1023,16 @@ function drawBoosters(){
     btn.querySelector("b").textContent = n;
     const active = (b.id === "cork" && (mode === "cork" || corked != null)) || (b.id === "rev" && reverse) || (b.id === "wand" && mode === "wand");
     btn.classList.toggle("on", active);
-    btn.disabled = (!active && n <= 0) || (b.id === "undo" && !history.length);   // greyed only when it really can't be used
+    btn.classList.toggle("empty", !active && n <= 0);                             // used up: dimmed, a tap says when it comes back
+    btn.disabled = n > 0 && b.id === "undo" && !history.length;                    // nothing to undo yet
   });
   bar.classList.toggle("busy", busy || ended);                                   // during a pour: same look, just not tappable
 }
 function useBooster(id){ prog.inv[id] = Math.max(0, (prog.inv[id] ?? 0) - 1); save(); }
 function pressBooster(b){
-  if (busy) return; clearSpot();
+  if (busy) return;
+  if ((prog.inv[b.id] ?? 0) <= 0 && !(b.id === "cork" && corked != null) && !(b.id === "rev" && reverse)){ setTip(`No ${b.name} left. Every level starts with 1!`, true); SFX.deny?.(); return; }
+  clearSpot();
   if (b.id === "undo"){ if (!history.length) return; useBooster("undo"); undo(); return; }
   if (b.id === "cork"){
     if (corked != null) return;
@@ -1048,7 +1063,7 @@ function introBooster(){
   const btn = ill ? '<button class="btn goldb toon" id="bClaim">Continue</button>' : '<button class="btn toon" id="bClaim">CLAIM!</button>';
   o.innerHTML = `<div class="feat"><h2 class="toon">New Booster</h2>${art}<h3 class="toon">${b.name}</h3><div class="unl toon">unlocked!</div>${b.line ? `<p class="toon">${b.line}</p>` : '<div style="height:26px"></div>'}${btn}</div>`;
   $("bClaim").onclick = () => {
-    o.classList.remove("on"); prog.inv[b.id] = Math.max(prog.inv[b.id] ?? 0, 3); save(); drawBoosters(); SFX.pop();
+    o.classList.remove("on"); prog.inv[b.id] = 2; save(); drawBoosters(); SFX.pop();
     if (b.id === "undo") pendingSpot = { id: "undo", lv: L.id }; else spotlight(b.id);   // undo has nothing to undo yet: point at it after the first pour
   };
 }
@@ -1080,9 +1095,7 @@ function hideFinger(){ if (finger){ finger.remove(); finger = null; } }
 function win(){
   const last = LI === LEVELS.length - 1;      // no stars: a level is simply done
   prog.stars[L.id] = Math.max(prog.stars[L.id] || 0, 1); prog.unlocked = Math.max(prog.unlocked, Math.min(LEVELS.length, L.id + 1));
-  // reward: +1 of a random unlocked booster per win
-  const open = BOOSTERS.filter(unlockedB); let gift = "";
-  if (open.length){ const b = open[Math.floor(Math.random() * open.length)]; prog.inv[b.id] = Math.min(9, (prog.inv[b.id] ?? 0) + 1); gift = `<div class="gift">${coin(b.id)}<b class="toon">+1</b></div>`; }
+  const gift = "";   // no booster gift: every level starts with 1 of each open booster
   save(); drawBoosters();
   SFX.cheer(); confetti(); buzz([20, 40, 20]);
   $("card").innerHTML = `<div class="ribbon toon">Level ${L.id}</div>

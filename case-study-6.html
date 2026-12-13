@@ -113,6 +113,31 @@
       .bar-set.bars-in .bar-value { transition-delay: calc(var(--d, 0ms) + 600ms); }
     }
     .play-cover { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; border-radius: 0.875rem; display: block; }
+    .chart-card { padding: 1.25rem 1rem 1rem; margin: 1.5rem 0 0; }
+    .chart-card.game-tile:hover { transform: none; }
+    .shot-frame { background: #EDE3FC; border-radius: 0.75rem; height: 360px; padding: 14px; display: flex; align-items: center; justify-content: center; }
+    .shot-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 0.625rem; box-shadow: 0 8px 22px rgba(26,10,46,0.18); }
+    @media (max-width: 639px) { .shot-frame { height: 300px; } }
+    .chart-card h4 { font-weight: 800; color: #1A0A2E; font-size: 1rem; margin: 0 0 0.2rem; }
+    .chart-sub { font-size: 0.8125rem; color: #7C6F9B; margin: 0 0 0.75rem; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: #4A3D66; margin: 0 0 0.5rem; }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .chart-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .chart-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-svg .grid { stroke: #ECE3FA; stroke-width: 1; }
+    .chart-svg .axis-t { fill: #7C6F9B; font: 10px 'JetBrains Mono', monospace; }
+    .chart-svg .hit { fill: transparent; cursor: pointer; }
+    .chart-tip { position: fixed; z-index: 60; pointer-events: none; background: #1A0A2E; color: #fff; font: 12px/1.4 Inter, sans-serif; padding: 6px 9px; border-radius: 8px; opacity: 0; transition: opacity .12s; }
+    .chart-card details { margin-top: 0.75rem; font-size: 12px; color: #4A3D66; }
+    .chart-card summary { cursor: pointer; color: #7C6F9B; font-family: 'JetBrains Mono', monospace; }
+    .chart-card table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    .chart-card th, .chart-card td { text-align: left; padding: 3px 6px; border-bottom: 1px solid #F0E6FF; }
+    .chart-card .tbl-wrap { max-height: 260px; overflow: auto; }
+    .chart-svg .bar { transform-box: fill-box; transform-origin: 50% 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .chart-svg .bar { transition: transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms); }
+      .chart-card:not(.bars-in) .chart-svg .bar { transform: scaleY(0); }
+    }
   </style>
 </head>
 <body class="bg-cream text-navy font-sans antialiased">
@@ -158,18 +183,282 @@
       <h1 class="text-3xl md:text-5xl font-extrabold leading-[1.1] tracking-tight fade-up">
         Mangala Sort &amp; Stack Kitchen: Two Puzzle Games
       </h1>
+      <p class="mt-6 text-white/70 leading-relaxed max-w-2xl fade-up text-base md:text-lg">
+        Fugo Games asked me to make two small games in five days: a sort game, and a casual or puzzle game of my own choice. Below is how each one came about, what I tried and dropped, and how the levels and their difficulty were built. You can play both at the end of the page.
+      </p>
+
+      <!-- Stats Bar -->
+      <div class="mt-10 flex flex-wrap gap-8 md:gap-14 fade-up">
+        <div>
+          <p class="text-3xl font-extrabold text-gold stat-number">2</p>
+          <p class="text-xs text-white/40 font-mono mt-1">Games Built</p>
+        </div>
+        <div>
+          <p class="text-3xl font-extrabold text-white stat-number">100</p>
+          <p class="text-xs text-white/40 font-mono mt-1">Levels Designed</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Article (text coming soon) -->
+  <!-- Contents strip (narrow screens) -->
+  <nav class="toc-strip" aria-label="Contents">
+    <div class="toc-strip-inner"><a href="#m-idea" class="toc-chip">01 Idea</a><a href="#m-sort" class="toc-chip">02 Different</a><a href="#m-dropped" class="toc-chip">03 Dropped</a><a href="#m-levels" class="toc-chip">04 Levels</a><a href="#k-first" class="toc-chip">05 First idea</a><a href="#k-why" class="toc-chip">06 Why</a><a href="#k-levels" class="toc-chip">07 Levels</a><a href="#tools" class="toc-chip">08 Tools</a><a href="#play" class="toc-chip">Play</a></div>
+  </nav>
+
+  <!-- Article -->
   <article id="post" class="pt-16 pb-4">
-    <div class="max-w-5xl mx-auto px-6">
-      <!-- POST BODY: the article text goes here -->
+    <div class="case-layout">
+      <aside class="toc-rail" aria-label="Contents">
+        <nav>
+          <p class="toc-title">Fugo Case / Contents</p>
+          <div class="toc-group toc-group-first"><p class="toc-group-title">Game 1 &middot; Mangala Sort</p><a href="#m-idea" class="toc-link"><span class="toc-code">01</span><span>The idea</span></a><a href="#m-sort" class="toc-link"><span class="toc-code">02</span><span>Done differently</span></a><a href="#m-dropped" class="toc-link"><span class="toc-code">03</span><span>Tried &amp; dropped</span></a><a href="#m-levels" class="toc-link"><span class="toc-code">04</span><span>Levels &amp; difficulty</span></a></div><div class="toc-group"><p class="toc-group-title">Game 2 &middot; Stack Kitchen</p><a href="#k-first" class="toc-link"><span class="toc-code">05</span><span>The first idea</span></a><a href="#k-why" class="toc-link"><span class="toc-code">06</span><span>Why this game</span></a><a href="#k-levels" class="toc-link"><span class="toc-code">07</span><span>Levels &amp; difficulty</span></a></div><div class="toc-group"><p class="toc-group-title">Wrap-up</p><a href="#tools" class="toc-link"><span class="toc-code">08</span><span>Tools</span></a><a href="#play" class="toc-link"><span>Play the games</span></a></div>
+        </nav>
+      </aside>
+    <div class="case-main space-y-16">
+
+      <section id="m-idea" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-3"><div class="accent-line"></div><span class="text-sm font-mono text-coral font-medium uppercase tracking-wider">Game 1 · Sort · Mangala Sort</span></div>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">01</span>
+          <h2 class="text-2xl font-extrabold text-navy">Where the Idea Came From</h2>
+        </div>
+        <figure class="game-tile p-3 mb-6">
+          <img src="games/mangala-sort/cover.webp?v=4" alt="" class="rounded-xl w-full" loading="lazy">
+          <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Mangala Sort cover art.</figcaption>
+        </figure>
+        <p class="text-slate leading-relaxed mb-5">When I started the case, the first thing I thought about was this: people have played games for ages, and every game we see today is, at some point, a digital version of a game people invented long ago. Those games always had similar elements and similar constraints: an economic constraint, a space constraint, or a physical one. Today&rsquo;s mobile games took these and adapted them to our time.</p>
+        <p class="text-slate leading-relaxed mb-5">So I first asked myself which games people played in the past. I started looking into them and came across mangala, one of the old traditional Turkish games, which I had played once as a child. Then I asked: how could I adapt mangala to a digital setting?</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+        <p class="text-slate leading-relaxed mb-5">I started with a version where small balls were scattered across the board, but when I had people play it, they didn&rsquo;t find it very clear; the rules were a bit hard to understand. After that, I thought about how to bring physics into it, so the game would make more intuitive sense: liquids with different densities.</p>
+        <p class="text-slate leading-relaxed mb-5">This was already a visual language the industry knows from Magic Sort. So I tried to adapt mangala using a language players are already familiar with, in a way that is physically logical and lets the player anticipate what will happen.</p>
+          </div>
+          <figure class="game-tile p-3">
+            <div class="shot-frame"><img src="assets/img/fugo/mangala-first-version.webp" alt="" loading="lazy"></div>
+            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">The first version: marbles scattered around the board, mangala style. Playtesters found the rules hard to follow.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="m-sort" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">02</span>
+          <h2 class="text-2xl font-extrabold text-navy">Sort Games, Done Differently</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-5">What I like most about sort games is that they are usually built on strategy. Of course, the player&rsquo;s own strategy isn&rsquo;t enough on its own in later levels; you also have to react to situations you can&rsquo;t see coming. Still, I think sort is one of the genres where you use strategy the most.</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Usual sort games</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Space is the pressure</h3>
+            <p class="text-sm text-slate leading-relaxed">In sort games, the constraint that pressures the player is usually storage and space: a conveyor filling up, or running out of possible moves.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Mangala Sort</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Moves are the pressure</h3>
+            <p class="text-sm text-slate leading-relaxed">In this game I combine a feature from match-three with the nature of sort games: the move pressure of match-three together with the more strategic structure of sort games.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="m-dropped" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">03</span>
+          <h2 class="text-2xl font-extrabold text-navy">What I Tried and Dropped</h2>
+        </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">The first curve was harder.</strong> In terms of the difficulty curve, the first version of the game was more challenging. I and a few people around me found that version more engaging, but looking at players in general, I noticed that getting used to the game in the early levels was a bit harder. So I increased the number of moves.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-2">
+          <figure class="game-tile p-3">
+            <div class="shot-frame"><img src="assets/img/fugo/potion-early-build.webp" alt="" loading="lazy"></div>
+            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">An early build with code-drawn neon tubes.</figcaption>
+          </figure>
+          <figure class="game-tile p-3">
+            <div class="shot-frame"><img src="assets/img/fugo/potion-code-drawn-art.webp" alt="" loading="lazy"></div>
+            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Code-drawn bottles. They never matched the reference art, so the final game uses the reference illustrations themselves.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="m-levels" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">04</span>
+          <h2 class="text-2xl font-extrabold text-navy">How the Levels Were Built</h2>
+        </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Rhythm from Yarn Loop.</strong> In both games, the difficulty rhythm I wanted the AI to follow was the one in Yarn Loop, together with the way it introduces boosters and new features. I based the rhythm of the first 50 levels on that game.</p>
+        </div>
+        <div class="flex flex-wrap gap-8 md:gap-14 mb-6">
+          <div><p class="text-3xl font-extrabold text-coral stat-number">50 / 50</p><p class="text-xs text-slate font-mono mt-1">Levels verified solvable</p></div>
+          <div><p class="text-3xl font-extrabold text-navy stat-number">3 &times; 2,000</p><p class="text-xs text-slate font-mono mt-1">Bot games per level</p></div>
+          <div><p class="text-3xl font-extrabold text-sage stat-number">1,503</p><p class="text-xs text-slate font-mono mt-1">Positions cross-checked</p></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Generation</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Every level is generated and checked by a solver</h3>
+            <p class="text-sm text-slate leading-relaxed">A breadth-first solver maps every position reachable within the move limit. From that it knows the shortest solution, how many positions a level has, and the exact chance that a given kind of player wins.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Measure</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">The greedy player</h3>
+            <p class="text-sm text-slate leading-relaxed">The main difficulty measure is the win rate of a &ldquo;greedy&rdquo; player who always taps the tube that collects the most doses right now, which is roughly how a new player thinks. 100% means anyone who plays sensibly wins; near 0% means you have to see further ahead.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Move limit</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Shortest solution plus a margin</h3>
+            <p class="text-sm text-slate leading-relaxed">The solver raised the margin one move at a time until the level reached its target win rate. Layouts and shortest solutions stayed the same; only the margin moved.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Rhythm</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Hard levels, then a breather</h3>
+            <p class="text-sm text-slate leading-relaxed">HARD levels are 23, 26, 33, 43 and 46; VERY HARD are 30 and 50. Hard levels are followed by easier breather levels (24, 27, 34, 41, 44, 47). Each level introduces at most one new thing: hidden doses at 7, ice at 11, seals at 21, lids at 31, and the boosters at 8, 12, 16 and 24.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Playtests</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Two rounds of softening</h3>
+            <p class="text-sm text-slate leading-relaxed">The first curve was too tight: the first loss came very early (the greedy player won level 6 only 33% of the time, level 20 only 12%). Now levels 1&ndash;15 sit at 98&ndash;100%, levels 16&ndash;29 at 90% or more except the hard 23 and 26, and level 30 is the first real wall, with zero spare moves. From 31 on, normal levels sit around 45&ndash;70% and hard ones around 30&ndash;40%; the final level is at 27%.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Checks</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Solver, engine and bots agree</h3>
+            <p class="text-sm text-slate leading-relaxed">All 50 levels were verified solvable, and the rules in the browser give the same result as the solver&rsquo;s engine in 1,503 test positions. Each level was also played 2,000 times by three bots (random, greedy, and a careful one that looks two moves ahead); the results stay within 2 points of the solver&rsquo;s exact numbers.</p>
+          </div>
+        </div>
+        <div class="chart-card game-tile fade-up" id="chart-mangala">
+          <h4>Mangala Sort: difficulty curve</h4>
+          <p class="chart-sub">Win rate of the simulated greedy player per level, 2,000 games each. Lower is harder.</p>
+          <div class="chart-legend"><span><i style="background:#B9A6F2"></i>Normal</span><span><i style="background:#FF4D8D"></i>Hard</span><span><i style="background:#3B1466"></i>Very hard</span></div>
+          <svg class="chart-svg" role="img" aria-label="Mangala Sort: difficulty curve"></svg>
+          <details><summary>Show as table</summary><div class="tbl-wrap"><table><thead><tr><th>Level</th><th>Tag</th><th>Simulated win rate</th></tr></thead><tbody></tbody></table></div></details>
+        </div>
+      </section>
+
+      <section id="k-first" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-3"><div class="accent-line"></div><span class="text-sm font-mono text-coral font-medium uppercase tracking-wider">Game 2 · My pick · Stack Kitchen</span></div>
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">05</span>
+          <h2 class="text-2xl font-extrabold text-navy">The First Idea, and Why I Dropped It</h2>
+        </div>
+        <figure class="game-tile p-3 mb-6">
+          <img src="games/stack-kitchen/cover.webp?v=5" alt="" class="rounded-xl w-full" loading="lazy">
+          <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Stack Kitchen cover art.</figcaption>
+        </figure>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+        <p class="text-slate leading-relaxed mb-5">For the second game, I first followed a research path similar to the first one: what people made in the past, and which games caught on the most. I thought of Sokoban, one of the first game styles of the digital era (created by Hiroyuki Imabayashi in 1981), and felt that combining it with a painting mechanic could be a good idea. It would be a game where a character pushes paint blocks to draw a target picture.</p>
+        <p class="text-slate leading-relaxed mb-5">But when I had AI build it, the solver struggled a lot. Generating new levels was harder, and the pacing and the mechanics didn&rsquo;t turn out the way I expected. So I dropped that game.</p>
+          </div>
+          <figure class="game-tile p-3">
+            <div class="shot-frame"><img src="assets/img/fugo/paint-push-dropped.webp" alt="" loading="lazy"></div>
+            <figcaption class="font-mono text-[11px] leading-snug text-slate mt-2.5">Paint Push, the dropped first direction: Sokoban plus painting.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="k-why" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">06</span>
+          <h2 class="text-2xl font-extrabold text-navy">Why I Picked This Game</h2>
+        </div>
+        <p class="text-slate leading-relaxed mb-5">Then I asked myself what I actually like. As a child I really enjoyed the caf&eacute; games on Facebook: a customer walks in and you serve them. That idea also exists in merge games, so I took inspiration from there for that part. At the same time, I took the tile layout from Tile Explorer and the limited-slot management from sort games. That way I combined what I like about merge, match and sort games, and this game came out of it.</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">From caf&eacute; &amp; merge games</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Serving customers</h3>
+            <p class="text-sm text-slate leading-relaxed">A customer walks in and you serve them.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">From Tile Explorer</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">The tile layout</h3>
+            <p class="text-sm text-slate leading-relaxed">Tiles stacked in layers; only uncovered ones can be taken.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">From sort games</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Limited slots</h3>
+            <p class="text-sm text-slate leading-relaxed">Managing a rack with only a few free spaces.</p>
+          </div>
+        </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Art style.</strong> Style-wise, I like warmer things, so I wanted a 2D, cozier art style, and I used Nano Banana 3 to generate designs that fit it.</p>
+        </div>
+      </section>
+
+      <section id="k-levels" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">07</span>
+          <h2 class="text-2xl font-extrabold text-navy">How the Levels Were Built</h2>
+        </div>
+        <div class="flex flex-wrap gap-8 md:gap-14 mb-6">
+          <div><p class="text-3xl font-extrabold text-coral stat-number">50 / 50</p><p class="text-xs text-slate font-mono mt-1">Solvable by construction</p></div>
+          <div><p class="text-3xl font-extrabold text-navy stat-number">84</p><p class="text-xs text-slate font-mono mt-1">Tiles in the biggest level</p></div>
+          <div><p class="text-3xl font-extrabold text-sage stat-number">150</p><p class="text-xs text-slate font-mono mt-1">Simulated games per level</p></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Shapes</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Every level starts from a hand-drawn shape</h3>
+            <p class="text-sm text-slate leading-relaxed">A heart, a cat, a fish, a star&hellip; with tiles stacked in layers offset by half a tile. Bigger levels stack layers straight on top of each other like a mahjong tower, up to 84 tiles.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Guarantee</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Solvable by construction</h3>
+            <p class="text-sm text-slate leading-relaxed">The generator first picks a valid order to clear the board, taking only an uncovered tile (or tied pair) at each step, then deals the ingredients along that order and replays the real rules on it. Because that plan is itself a solution, every level is guaranteed to be solvable.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Measure</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">A simulated player without boosters</h3>
+            <p class="text-sm text-slate leading-relaxed">It completes pairs on the rack first, then takes the ingredient it sees most, and never looks under tiles. It plays each level 150 times.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Tuning</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Automatic tuning</h3>
+            <p class="text-sm text-slate leading-relaxed">If a level&rsquo;s win rate lands too far from its target, it is regenerated with easier or harder settings: how many orders are open at once, how much ice, how many tied pairs. The closest attempt is kept.</p>
+          </div>
+        </div>
+        <div class="insight-card bg-white rounded-r-xl p-6 shadow-sm mb-6">
+          <p class="text-sm text-slate leading-relaxed"><strong class="text-navy">Rhythm.</strong> The same Yarn Loop&ndash;based plan as Game 1, also checked against a playthrough study of Tile Explorer levels 1&ndash;52: an early bump at level 5, HARD at 23, 26, 33, 43, 46, VERY HARD at 30 and 50, each followed by a breather. Obstacles arrive at 6 (hidden tiles), 11 (tied tiles), 21 (ice) and 31 (pantry crates); boosters at 8, 12, 16 and 24. Hard levels are announced on the map and with a &ldquo;HARD LEVEL NEXT&rdquo; tag, as in Tile Explorer.</p>
+        </div>
+        <div class="chart-card game-tile fade-up" id="chart-kitchen">
+          <h4>Stack Kitchen: difficulty curve</h4>
+          <p class="chart-sub">Win rate of the simulated player per level, 150 games each, no boosters. Real players also have boosters. Lower is harder.</p>
+          <div class="chart-legend"><span><i style="background:#B9A6F2"></i>Normal</span><span><i style="background:#FF4D8D"></i>Hard</span><span><i style="background:#3B1466"></i>Very hard</span></div>
+          <svg class="chart-svg" role="img" aria-label="Stack Kitchen: difficulty curve"></svg>
+          <details><summary>Show as table</summary><div class="tbl-wrap"><table><thead><tr><th>Level</th><th>Tag</th><th>Simulated win rate</th></tr></thead><tbody></tbody></table></div></details>
+        </div>
+      </section>
+
+      <section id="tools" class="fade-up toc-target">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="text-xs font-mono font-medium text-coral bg-coral/10 px-3 py-1 rounded-full">08</span>
+          <h2 class="text-2xl font-extrabold text-navy">Tools</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Code &amp; levels</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Claude Code</h3>
+            <p class="text-sm text-slate leading-relaxed">Wrote the code, the level generators and the solvers, and measured difficulty with simulated players and bot tests.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Visuals</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">Gemini (Nano Banana)</h3>
+            <p class="text-sm text-slate leading-relaxed">I made the visual references myself. They were cut out and used directly in the games.</p>
+          </div>
+          <div class="game-tile p-6">
+            <span class="text-xs font-mono text-coral font-medium">Sound</span>
+            <h3 class="font-bold text-navy text-lg mt-1 mb-2">AI &amp; free sounds</h3>
+            <p class="text-sm text-slate leading-relaxed">The sounds are either AI-generated or free sounds; I tried to find the right one for each moment.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
     </div>
   </article>
 
   <!-- Play the games -->
-  <section id="play" class="pt-4 pb-20">
+  <section id="play" class="pt-4 pb-20 toc-target">
     <div class="max-w-5xl mx-auto px-6">
       <div class="flex items-center gap-3 mb-4 fade-up">
         <div class="accent-line"></div>
@@ -178,14 +467,14 @@
       <h2 class="text-2xl md:text-3xl font-extrabold leading-tight fade-up">Play the Games</h2>
       <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
         <a href="games/mangala-sort/index.html" class="game-tile block p-4 md:p-5 group fade-up">
-          <img src="games/mangala-sort/cover.webp" alt="Mangala Sort" class="play-cover">
+          <img src="games/mangala-sort/cover.webp?v=4" alt="Mangala Sort" class="play-cover">
           <div class="mt-4 flex items-center justify-between gap-4 px-1">
             <h3 class="text-lg md:text-xl font-extrabold text-navy group-hover:text-coral transition-colors">Mangala Sort</h3>
             <span class="game-tile pink inline-flex items-center px-4 py-2 text-sm font-semibold">Play &rarr;</span>
           </div>
         </a>
         <a href="games/stack-kitchen/index.html" class="game-tile block p-4 md:p-5 group fade-up">
-          <img src="games/stack-kitchen/cover.webp" alt="Stack Kitchen" class="play-cover">
+          <img src="games/stack-kitchen/cover.webp?v=5" alt="Stack Kitchen" class="play-cover">
           <div class="mt-4 flex items-center justify-between gap-4 px-1">
             <h3 class="text-lg md:text-xl font-extrabold text-navy group-hover:text-coral transition-colors">Stack Kitchen</h3>
             <span class="game-tile pink inline-flex items-center px-4 py-2 text-sm font-semibold">Play &rarr;</span>
@@ -267,6 +556,95 @@
       });
     }, { threshold: 0, rootMargin: '0px 0px -10% 0px' }); // long sections on phones never reach a 10% ratio
     document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    // Contents: highlight the section being read
+    (() => {
+      const targets = [...document.querySelectorAll('.toc-target')];
+      const links = [...document.querySelectorAll('.toc-link, .toc-chip')];
+      const strip = document.querySelector('.toc-strip-inner');
+      let current = null;
+      const update = () => {
+        const line = window.innerWidth >= 1320 ? 140 : 180;
+        let id = null;
+        targets.forEach(t => { if (t.getBoundingClientRect().top <= line) id = t.id; });
+        if (id === current) return;
+        current = id;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + id;
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          if (on && a.classList.contains('toc-chip') && strip) strip.scrollTo({ left: a.offsetLeft - 24, behavior: 'smooth' });
+        });
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+
+      // Jump to a section; re-align if images loading on the way shift the page
+      links.forEach(a => a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        history.replaceState(null, '', a.getAttribute('href'));
+        const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const go = smooth => window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: smooth ? 'smooth' : 'auto' });
+        go(true);
+        let tries = 0;
+        const check = setInterval(() => {
+          const off = Math.abs(target.getBoundingClientRect().top - offset);
+          if (off > 4) go(off < 1500);
+          if (++tries >= 8 || off <= 4) clearInterval(check);
+        }, 450);
+      }));
+    })();
+
+    // Difficulty charts
+    (() => {
+      const DATA = { 'chart-mangala': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,100,"normal"],[5,100,"normal"],[6,100,"normal"],[7,100,"normal"],[8,100,"normal"],[9,100,"normal"],[10,100,"normal"],[11,100,"normal"],[12,99,"normal"],[13,100,"normal"],[14,100,"normal"],[15,99,"normal"],[16,96,"normal"],[17,96,"normal"],[18,93,"normal"],[19,98,"normal"],[20,95,"normal"],[21,100,"normal"],[22,90,"normal"],[23,80,"hard"],[24,93,"normal"],[25,90,"normal"],[26,87,"hard"],[27,96,"normal"],[28,95,"normal"],[29,100,"normal"],[30,2,"veryhard"],[31,68,"normal"],[32,66,"normal"],[33,35,"hard"],[34,85,"normal"],[35,70,"normal"],[36,50,"normal"],[37,65,"normal"],[38,63,"normal"],[39,65,"normal"],[40,46,"normal"],[41,80,"normal"],[42,59,"normal"],[43,28,"hard"],[44,96,"normal"],[45,61,"normal"],[46,40,"hard"],[47,90,"normal"],[48,56,"normal"],[49,61,"normal"],[50,27,"veryhard"]], 'chart-kitchen': [[1,100,"normal"],[2,100,"normal"],[3,100,"normal"],[4,97,"normal"],[5,72,"normal"],[6,91,"normal"],[7,74,"normal"],[8,69,"normal"],[9,69,"normal"],[10,59,"normal"],[11,100,"normal"],[12,77,"normal"],[13,57,"normal"],[14,96,"normal"],[15,59,"normal"],[16,54,"normal"],[17,47,"normal"],[18,47,"normal"],[19,88,"normal"],[20,47,"normal"],[21,91,"normal"],[22,47,"normal"],[23,31,"hard"],[24,93,"normal"],[25,41,"normal"],[26,27,"hard"],[27,95,"normal"],[28,39,"normal"],[29,34,"normal"],[30,13,"veryhard"],[31,98,"normal"],[32,51,"normal"],[33,28,"hard"],[34,92,"normal"],[35,42,"normal"],[36,40,"normal"],[37,36,"normal"],[38,37,"normal"],[39,78,"normal"],[40,35,"normal"],[41,81,"normal"],[42,35,"normal"],[43,19,"hard"],[44,87,"normal"],[45,33,"normal"],[46,18,"hard"],[47,80,"normal"],[48,29,"normal"],[49,31,"normal"],[50,13,"veryhard"]] };
+      const COL = { normal: '#B9A6F2', hard: '#FF4D8D', veryhard: '#3B1466' };
+      const NAME = { normal: 'Normal', hard: 'Hard', veryhard: 'Very hard' };
+      const tip = document.createElement('div'); tip.className = 'chart-tip'; document.body.appendChild(tip);
+      const NS = 'http://www.w3.org/2000/svg';
+      const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+      Object.entries(DATA).forEach(([id, rows]) => {
+        const card = document.getElementById(id); if (!card) return;
+        const svg = card.querySelector('svg');
+        const tbody = card.querySelector('tbody');
+        const draw = () => {
+        svg.replaceChildren(); tbody.replaceChildren();
+        const W = Math.max(280, Math.round(svg.parentNode.clientWidth - 2)), H = W < 520 ? 200 : 240, L = 34, R = 6, T = 8, B = 22, pw = W - L - R, ph = H - T - B;
+        svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+        [0, 25, 50, 75, 100].forEach(v => {
+          const y = T + ph - v / 100 * ph;
+          svg.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, class: 'grid' }));
+          const t = el('text', { x: L - 6, y: y + 3, 'text-anchor': 'end', class: 'axis-t' }); t.textContent = v + '%'; svg.appendChild(t);
+        });
+        const slot = pw / rows.length, bw = Math.min(24, slot - 2);
+        rows.forEach(([lvl, win, tag], i) => {
+          const x = L + i * slot + (slot - bw) / 2, h = Math.max(1.5, win / 100 * ph), y = T + ph - h, r = Math.min(4, bw / 2, h);
+          svg.appendChild(el('path', { d: `M${x},${T + ph}V${y + r}Q${x},${y} ${x + r},${y}H${x + bw - r}Q${x + bw},${y} ${x + bw},${y + r}V${T + ph}Z`, fill: COL[tag], class: 'bar', style: `--d:${i * 18}ms` }));
+          if (lvl === 1 || lvl % 10 === 0) { const t = el('text', { x: x + bw / 2, y: H - 6, 'text-anchor': 'middle', class: 'axis-t' }); t.textContent = lvl; svg.appendChild(t); }
+          const hit = el('rect', { x: L + i * slot, y: T, width: slot, height: ph, class: 'hit', tabindex: 0 });
+          const label = `Level ${lvl}${tag !== 'normal' ? ' · ' + NAME[tag] : ''}: ${win}% win rate`;
+          hit.setAttribute('aria-label', label);
+          const show = (cx, cy) => { tip.textContent = label; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(Math.max(8, cx - w / 2), innerWidth - w - 8) + 'px'; tip.style.top = (cy - tip.offsetHeight - 12) + 'px'; };
+          hit.addEventListener('mousemove', e => show(e.clientX, e.clientY));
+          hit.addEventListener('focus', () => { const b = hit.getBoundingClientRect(); show(b.left + b.width / 2, b.top + (1 - win / 100) * b.height); });
+          hit.addEventListener('touchstart', () => { const b = hit.getBoundingClientRect(); show(b.left + b.width / 2, b.top + (1 - win / 100) * b.height); }, { passive: true });
+          ['mouseleave', 'blur'].forEach(ev => hit.addEventListener(ev, () => { tip.style.opacity = 0; }));
+          svg.appendChild(hit);
+          tbody.insertAdjacentHTML('beforeend', `<tr><td>${lvl}</td><td>${tag === 'normal' ? '' : NAME[tag]}</td><td>${win}%</td></tr>`);
+        });
+        };
+        draw();
+        let lastW = svg.parentNode.clientWidth;
+        window.addEventListener('resize', () => { const w = svg.parentNode.clientWidth; if (w !== lastW) { lastW = w; draw(); } });
+      });
+      window.addEventListener('scroll', () => { tip.style.opacity = 0; }, { passive: true });
+      // Bars grow when the chart scrolls into view
+      const cards = document.querySelectorAll('.chart-card');
+      if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('bars-in')); return; }
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('bars-in'); io.unobserve(e.target); } }), { threshold: 0.35 });
+      cards.forEach(c => io.observe(c));
+    })();
   </script>
 </body>
 </html>
