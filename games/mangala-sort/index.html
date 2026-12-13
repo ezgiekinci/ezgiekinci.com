@@ -421,7 +421,9 @@ const tipFor = (id, step) => { const t = TIPS[id]; return Array.isArray(t) ? t[M
 const $ = id => document.getElementById(id);
 const board = $("board");
 const SAVE = "potion.v1";
-let prog = JSON.parse(localStorage.getItem(SAVE) || "null") || { unlocked: 1, stars: {} };
+// every visit starts fresh at level 1, on any device: earlier progress is not read back
+localStorage.removeItem(SAVE);
+let prog = { unlocked: 1, stars: {} };
 prog.inv = prog.inv || {}; prog.claimed = prog.claimed || {};
 const save = () => localStorage.setItem(SAVE, JSON.stringify(prog));
 let LI = 0, L, st, ice, hid, used, busy = false, ended = false, onPath = true, G, P, slotEls, totals, finger = null, token = 0, SPD = 1, fullTip = false;
