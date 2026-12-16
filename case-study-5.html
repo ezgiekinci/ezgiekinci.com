@@ -570,7 +570,7 @@
         <div class="grid grid-cols-1 md:grid-cols-[4fr_5fr] gap-6 mb-6">
           <div class="game-tile p-6">
             <h3 class="font-bold text-navy mb-3">Test design: 2&times;2</h3>
-            <p class="text-sm text-slate leading-relaxed mb-4">The two changes affect each other: boosters and lives from the RV event lower the need for the chain&rsquo;s contents, and the chain&rsquo;s rewards lower the need to watch. Two separate tests would miss that. One test with four arms shows each change on its own and what happens when both run together.</p>
+            <p class="text-sm text-slate leading-relaxed mb-4">The two changes can affect each other: boosters and lives from the RV event may lower the need for the chain&rsquo;s contents, and for players who meet both at once, the chain&rsquo;s rewards may lower the need to watch. Two separate tests would miss that. One test with four arms shows each change on its own and how the RV event changes the chain&rsquo;s effect.</p>
             <div class="grid grid-cols-3 gap-2 text-center text-xs mb-4">
               <div></div>
               <div class="font-mono text-[10px] text-slate py-1">No RV event</div>
@@ -602,7 +602,7 @@
             <li><strong class="text-navy">The RV event is read on everyone assigned:</strong> both RV arms against both no-RV arms.</li>
             <li><strong class="text-navy">The chain is read on players who beat Level 59, within each RV arm:</strong> Chain only vs. Control, and Both vs. RV only. That comparison is fair because the chain changes nothing before Level 59, so within the same RV arm the chain and no-chain players reaching it are alike.</li>
             <li><strong class="text-navy">The interaction is read on everyone assigned.</strong> I compare the chain&rsquo;s lift with RV events (Both minus RV only) to its lift without them (Chain only minus Control). For example, if revenue per player is &#8378;10 in Control, &#8378;13 in Chain only, &#8378;11 in RV only and &#8378;12 in Both, the chain adds &#8378;3 without RV events but only &#8378;1 with them: the RV event&rsquo;s free rewards are taking from the chain. It is a noisier number, since players who never reach Level 59 are in it, so it is a secondary result; the ship decisions rest on the two readings above.</li>
-            <li><strong class="text-navy">The RV event isn&rsquo;t always live.</strong> It runs periodically, so a player&rsquo;s chain days can fall between two runs, which waters the interaction down. The RV calendar is known by day, so every player is flagged, with the same rule in all four arms, by whether an RV event was live during their chain days, and the interaction is also read on the overlapping players. The main result stays on everyone, because the shipped game will have periodic RV events too.</li>
+            <li><strong class="text-navy">One RV run per player during the test.</strong> The RV event runs once, for three days, starting when the player reaches the unlock level; no second run is scheduled during the test. For most players it is over before the chain appears at Level 59, so the interaction mainly answers a narrower question: do boosters and lives saved from the RV event lower the need for the chain? Fast players who reach Level 59 while their run is still live see both at once; their results are reported separately as an early signal. A full answer on whether the two cancel each other when live on the same days is left for a follow-up test, run only if both ship and the RV event becomes periodic.</li>
             <li><strong class="text-navy">Slow and existing players are included.</strong> Existing players below the unlock level join as well as new installs, so the players reaching Level 59 aren&rsquo;t only the fastest ones. The draw spreads them evenly across the groups, so they don&rsquo;t bias the result, but they behave differently, so results are also reported for new vs. existing players and by enrollment week.</li>
           </ul>
         </div>
@@ -615,7 +615,7 @@
               <table class="prose-table">
                 <thead><tr><th>Phase</th><th>Length</th><th>Why</th></tr></thead>
                 <tbody>
-                  <tr><td class="font-semibold">Enrollment</td><td>At least 14 days</td><td>Two weekends and at least one full run of the RV event. Kept open longer if needed, until enough enrolled players have beaten Level 59 to read the chain.</td></tr>
+                  <tr><td class="font-semibold">Enrollment</td><td>At least 14 days</td><td>Two weekends, so both weekday and weekend players are in. Kept open longer if needed, until enough enrolled players have beaten Level 59 to read the chain.</td></tr>
                   <tr><td class="font-semibold">Chain window</td><td>Days 1&ndash;3 after beating Level 59</td><td>Each player&rsquo;s own run of Cosmic Ladder</td></tr>
                   <tr><td class="font-semibold">After the chain</td><td>Days 4&ndash;10 after beating Level 59</td><td>7 days after the chain ends. Every player who beat Level 59 is measured over the same 10 days, whether they bought or not</td></tr>
                   <tr><td class="font-semibold">RV window</td><td>Days 1&ndash;7 after assignment</td><td>Starts when the player reaches the unlock level and both draws are made</td></tr>
